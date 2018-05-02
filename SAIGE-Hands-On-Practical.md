@@ -236,9 +236,13 @@ Rscript /home/topmed/SAIGE-hands-on/extdata/step2_SPAtests.R        \
 
 ### Examining output file for step 2
 ```
-less -S /home/topmed/SAIGE-hands-on/extdata/myoutput/example.plainDosage.SAIGE.txt
+less -S /home/topmed/SAIGE-hands-on/extdata/myoutput/example.SAIGE.vcf.dosage.txt
 
-#header
+#NOTE: If the input format of dosages is plain text. The first several columns for header are provided by the user.
+The output for _N BETA SE Tstat p.value p.value.NA Is.SPA.converge varT varTstar AF.Cases AF.Controls_ is always
+for the allele whose dosages are provided in the plain text file. 
+
+#The header of output if the input format of dosages is VCF, BCF, SAV, or BGEN
 CHR POS SNPID Allele1 Allele2 AC_Allele2 AF_Allele2 N BETA SE Tstat p.value p.value.NA Is.SPA.converge varT varTstar AF.Cases AF.Controls
 
 CHR: chromosome
@@ -257,4 +261,5 @@ p.value.NA: p value when SPA is not applied
 Is.SPA.converge: whether SPA is converged or not
 varT: estimated variance of score statistic with sample related incorporated
 varTstar: variance of score statistic without sample related incorporated
+
 ```
