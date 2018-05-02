@@ -13,9 +13,10 @@ ssh topmed@144.202.59.133
 ```command line
 cd /home/topmed/SAIGE-hands-on/extdata/
 ```
-### Create your own output folder
+### Create your own output folder. e.g. firstname-lastinitial-output
+
 ```command line
-mkdir myoutput
+mkdir firstname-lastinitial-output
 ```
 
 ## SAIGE has two steps
