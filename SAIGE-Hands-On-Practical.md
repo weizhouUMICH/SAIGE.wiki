@@ -14,7 +14,7 @@ ssh topmed@144.202.59.133
 cd /home/topmed/SAIGE-hands-on/extdata/
 ```
 ### Create your own output folder. e.g. firstname-lastinitial-output
-
+please replace /myoutput/ with /firstname-lastinitial-output/ in commands in this tutorial
 ```command line
 mkdir firstname-lastinitial-output
 ```
@@ -71,7 +71,11 @@ R
 load("/home/topmed/SAIGE-hands-on/extdata/myoutput/example.rda")
 names(modglmm)
 modglmm$theta
+
+#theta: a vector of length 2. The first element is the dispersion parameter estimate and the second one is the variance component parameter estimate\
+#
 ```
+
 2. association result file for the subset of randomly selected markers
 ```
 less -S /home/topmed/SAIGE-hands-on/extdata/myoutput/example_30markers.SAIGE.results.txt
