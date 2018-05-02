@@ -62,3 +62,10 @@ dosage_10markers.sav
 dosage_10markers.sav.s1r
 ```
 
+2 . Sample file
+This file contains one column for sample IDs corresponding to the sample order in the dosage file. No header is included. 
+The option was originally for BGEN file that does not contain sample information. We will remove this argument for VCF, BCF and SAV in a later version of SAIGE. 
+```
+less -S sampleIDindosage.txt
+```
+
