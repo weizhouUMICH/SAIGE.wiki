@@ -142,7 +142,7 @@ less -S ~/SAIGE-hands-on/extdata/myoutput/example.varianceRatio.txt
 Rscript ~/SAIGE-hands-on/extdata/step2_SPAtests.R --help
 ```
 
-*plain text file 
+* plain text file 
 ```
 Rscript ~/SAIGE-hands-on/extdata/step2_SPAtests.R \
         --dosageFile=~/SAIGE-hands-on/extdata/input/dosage_10markers.txt \
@@ -171,3 +171,52 @@ Rscript ~/SAIGE-hands-on/extdata/step2_SPAtests.R \
         --numLinesOutput=2 \
         --IsOutputAFinCaseCtrl=TRUE
 ```
+* VCF containing genotypes
+```
+Rscript ~/SAIGE-hands-on/extdata/step2_SPAtests.R \
+        --vcfFile=~/SAIGE-hands-on/extdata/input/genotype_10markers.vcf.gz \
+        --vcfFileIndex=~/SAIGE-hands-on/extdata/input/genotype_10markers.vcf.gz.tbi \
+        --vcfField=GT \
+        --chrom=1 \
+        --minMAF=0.0001 \
+        --minMAC=1 \
+        --sampleFile=~/SAIGE-hands-on/extdata/input/sampleIDindosage.txt \
+        --GMMATmodelFile=~/SAIGE-hands-on/extdata/myoutput/example.rda \
+        --varianceRatioFile=~/SAIGE-hands-on/extdata/myoutput/example.varianceRatio.txt \
+        --SAIGEOutputFile=~/SAIGE-hands-on/extdata/myoutput/example.SAIGE.vcf.genotype.txt \
+        --numLinesOutput=2 \
+        --IsOutputAFinCaseCtrl=TRUE
+```
+* VCF containing dosages
+```
+Rscript ~/SAIGE-hands-on/extdata/step2_SPAtests.R \
+        --vcfFile=~/SAIGE-hands-on/extdata/input/dosage_10markers.vcf.gz \
+        --vcfFileIndex=~/SAIGE-hands-on/extdata/input/dosage_10markers.vcf.gz.tbi \
+        --vcfField=DS \
+        --chrom=1 \
+        --minMAF=0.0001 \
+        --minMAC=1 \
+        --sampleFile=~/SAIGE-hands-on/extdata/input/sampleIDindosage.txt \
+        --GMMATmodelFile=~/SAIGE-hands-on/extdata/myoutput/example.rda \
+        --varianceRatioFile=~/SAIGE-hands-on/extdata/myoutput/example.varianceRatio.txt \
+        --SAIGEOutputFile=~/SAIGE-hands-on/extdata/myoutput/example.SAIGE.vcf.dosage.txt \
+        --numLinesOutput=2 \
+        --IsOutputAFinCaseCtrl=TRUE
+```
+* SAV
+```
+Rscript ~/SAIGE-hands-on/extdata/step2_SPAtests.R        \
+        --savFile=~/SAIGE-hands-on/extdata/input/dosage_10markers.sav  \
+        --savFileIndex=~/SAIGE-hands-on/extdata/input/dosage_10markers.sav.s1r \
+        --minMAF=0.0001 \
+        --minMAC=1 \
+        --chrom=1 \
+        --sampleFile=~/SAIGE-hands-on/extdata/input/samplefileforbgen_10000samples.txt \
+        --GMMATmodelFile=~/SAIGE-hands-on/extdata/myoutput/example.rda \
+        --varianceRatioFile=~/SAIGE-hands-on/extdata/myoutput/example.varianceRatio.txt \
+        --SAIGEOutputFile=~/SAIGE-hands-on/extdata/myoutput/example.SAIGE.sav.txt \
+        --numLinesOutput=2 \
+        --IsOutputAFinCaseCtrl=TRUE
+
+```
+
