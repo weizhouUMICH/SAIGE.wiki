@@ -11,7 +11,7 @@ ssh topmed@144.202.59.133
 ```
 ### Go to the folder **extdata**
 ```command line
-cd ~/SAIGE-hands-on/extdata/
+cd /home/topmed/SAIGE-hands-on/extdata/
 ```
 ### Create your own output folder
 ```command line
@@ -28,7 +28,7 @@ mkdir myoutput
 
 Go to the folder for input files
 ```command line
-cd ~/SAIGE-hands-on/extdata/input
+cd /home/topmed/SAIGE-hands-on/extdata/input
 ```
 
 1. Genotype file (for contructing the genetic relationship matrix)\
@@ -47,7 +47,7 @@ less -S pheno_1000samples.txt
 ### Running step 1
 ```
 #check the help info for step 1
-Rscript ~/SAIGE-hands-on/extdata/step1_fitNULLGLMM.R --help
+Rscript /home/topmed/SAIGE-hands-on/extdata/step1_fitNULLGLMM.R --help
 ```
 
 ```
@@ -67,18 +67,18 @@ Rscript /home/topmed/SAIGE-hands-on/extdata/step1_fitNULLGLMM.R \
 #open R
 R
 #load the model file in R
-load("~/SAIGE-hands-on/extdata/myoutput/example.rda")
+load("/home/topmed/SAIGE-hands-on/extdata/myoutput/example.rda")
 names(modglmm)
 modglmm$theta
 ```
 2. association result file for the subset of randomly selected markers
 ```
-less -S ~/SAIGE-hands-on/extdata/myoutput/example_30markers.SAIGE.results.txt
+less -S /home/topmed/SAIGE-hands-on/extdata/myoutput/example_30markers.SAIGE.results.txt
 ```
 3. variance ratio file
 
 ```
-less -S ~/SAIGE-hands-on/extdata/myoutput/example.varianceRatio.txt
+less -S /home/topmed/SAIGE-hands-on/extdata/myoutput/example.varianceRatio.txt
 ```
 
 
@@ -88,7 +88,7 @@ less -S ~/SAIGE-hands-on/extdata/myoutput/example.varianceRatio.txt
 
 Go to the folder for input files
 ```command line
-cd ~/SAIGE-hands-on/extdata/input
+cd /home/topmed/SAIGE-hands-on/extdata/input
 ```
 
 1. Dosage file\
@@ -133,12 +133,12 @@ less -S sampleIDindosage.txt
 
 3. Model file from step 1
 ```
-~/SAIGE-hands-on/extdata/myoutput/example.rda
+/home/topmed/SAIGE-hands-on/extdata/myoutput/example.rda
 ```
 
 4. Variance ratio file from step 1
 ```
-less -S ~/SAIGE-hands-on/extdata/myoutput/example.varianceRatio.txt
+less -S /home/topmed/SAIGE-hands-on/extdata/myoutput/example.varianceRatio.txt
 ```
 
 ### Running step 2
@@ -149,77 +149,77 @@ Rscript ~/SAIGE-hands-on/extdata/step2_SPAtests.R --help
 
 * plain text file 
 ```
-Rscript ~/SAIGE-hands-on/extdata/step2_SPAtests.R \
-        --dosageFile=~/SAIGE-hands-on/extdata/input/dosage_10markers.txt \
+Rscript /home/topmed/SAIGE-hands-on/extdata/step2_SPAtests.R \
+        --dosageFile=/home/topmed/SAIGE-hands-on/extdata/input/dosage_10markers.txt \
         --dosageFileNrowSkip=1 \
         --dosageFileNcolSkip=6 \
         --dosageFilecolnamesSkip=CHR,SNP,CM,POS,EFFECT_ALLELE,ALT_ALLELE \
         --minMAF=0.0001 \
         --sampleFile=~/SAIGE-hands-on/extdata/input/sampleIDindosage.txt \
-        --GMMATmodelFile=~/SAIGE-hands-on/extdata/myoutput/example.rda \
-        --varianceRatioFile=~/SAIGE-hands-on/extdata/myoutput/example.varianceRatio.txt \
-        --SAIGEOutputFile=~/SAIGE-hands-on/extdata/myoutput/example.plainDosage.SAIGE.txt \
+        --GMMATmodelFile=/home/topmed/SAIGE-hands-on/extdata/myoutput/example.rda \
+        --varianceRatioFile=/home/topmed/SAIGE-hands-on/extdata/myoutput/example.varianceRatio.txt \
+        --SAIGEOutputFile=/home/topmed/SAIGE-hands-on/extdata/myoutput/example.plainDosage.SAIGE.txt \
         --numLinesOutput=2 \
         --IsOutputAFinCaseCtrl=TRUE
 ```
 * BGEN
 ```
-Rscript ~/SAIGE-hands-on/extdata/step2_SPAtests.R \
-        --bgenFile=~/SAIGE-hands-on/extdata/input/genotype_100markers.bgen \
-        --bgenFileIndex=~/SAIGE-hands-on/extdata/input/genotype_100markers.bgen.bgi \
+Rscript /home/topmed/SAIGE-hands-on/extdata/step2_SPAtests.R \
+        --bgenFile=/home/topmed/SAIGE-hands-on/extdata/input/genotype_100markers.bgen \
+        --bgenFileIndex=/home/topmed/SAIGE-hands-on/extdata/input/genotype_100markers.bgen.bgi \
         --minMAF=0.0001 \
         --minMAC=1 \
-        --sampleFile=~/SAIGE-hands-on/extdata/input/samplefileforbgen_10000samples.txt \
-        --GMMATmodelFile=~/SAIGE-hands-on/extdata/myoutput/example.rda \
-        --varianceRatioFile=~/SAIGE-hands-on/extdata/myoutput/example.varianceRatio.txt \
-        --SAIGEOutputFile=~/SAIGE-hands-on/extdata/myoutput/example.SAIGE.bgen.txt \
+        --sampleFile=/home/topmed/SAIGE-hands-on/extdata/input/samplefileforbgen_10000samples.txt \
+        --GMMATmodelFile=/home/topmed/SAIGE-hands-on/extdata/myoutput/example.rda \
+        --varianceRatioFile=/home/topmed/SAIGE-hands-on/extdata/myoutput/example.varianceRatio.txt \
+        --SAIGEOutputFile=/home/topmed/SAIGE-hands-on/extdata/myoutput/example.SAIGE.bgen.txt \
         --numLinesOutput=2 \
         --IsOutputAFinCaseCtrl=TRUE
 ```
 * VCF containing genotypes
 ```
-Rscript ~/SAIGE-hands-on/extdata/step2_SPAtests.R \
-        --vcfFile=~/SAIGE-hands-on/extdata/input/genotype_10markers.vcf.gz \
-        --vcfFileIndex=~/SAIGE-hands-on/extdata/input/genotype_10markers.vcf.gz.tbi \
+Rscript /home/topmed/SAIGE-hands-on/extdata/step2_SPAtests.R \
+        --vcfFile=/home/topmed/SAIGE-hands-on/extdata/input/genotype_10markers.vcf.gz \
+        --vcfFileIndex=/home/topmed/SAIGE-hands-on/extdata/input/genotype_10markers.vcf.gz.tbi \
         --vcfField=GT \
         --chrom=1 \
         --minMAF=0.0001 \
         --minMAC=1 \
-        --sampleFile=~/SAIGE-hands-on/extdata/input/sampleIDindosage.txt \
-        --GMMATmodelFile=~/SAIGE-hands-on/extdata/myoutput/example.rda \
-        --varianceRatioFile=~/SAIGE-hands-on/extdata/myoutput/example.varianceRatio.txt \
-        --SAIGEOutputFile=~/SAIGE-hands-on/extdata/myoutput/example.SAIGE.vcf.genotype.txt \
+        --sampleFile=/home/topmed/SAIGE-hands-on/extdata/input/sampleIDindosage.txt \
+        --GMMATmodelFile=/home/topmed/SAIGE-hands-on/extdata/myoutput/example.rda \
+        --varianceRatioFile=/home/topmed/SAIGE-hands-on/extdata/myoutput/example.varianceRatio.txt \
+        --SAIGEOutputFile=/home/topmed/SAIGE-hands-on/extdata/myoutput/example.SAIGE.vcf.genotype.txt \
         --numLinesOutput=2 \
         --IsOutputAFinCaseCtrl=TRUE
 ```
 * VCF containing dosages
 ```
-Rscript ~/SAIGE-hands-on/extdata/step2_SPAtests.R \
-        --vcfFile=~/SAIGE-hands-on/extdata/input/dosage_10markers.vcf.gz \
-        --vcfFileIndex=~/SAIGE-hands-on/extdata/input/dosage_10markers.vcf.gz.tbi \
+Rscript /home/topmed/SAIGE-hands-on/extdata/step2_SPAtests.R \
+        --vcfFile=/home/topmed/SAIGE-hands-on/extdata/input/dosage_10markers.vcf.gz \
+        --vcfFileIndex=/home/topmed/SAIGE-hands-on/extdata/input/dosage_10markers.vcf.gz.tbi \
         --vcfField=DS \
         --chrom=1 \
         --minMAF=0.0001 \
         --minMAC=1 \
-        --sampleFile=~/SAIGE-hands-on/extdata/input/sampleIDindosage.txt \
-        --GMMATmodelFile=~/SAIGE-hands-on/extdata/myoutput/example.rda \
-        --varianceRatioFile=~/SAIGE-hands-on/extdata/myoutput/example.varianceRatio.txt \
-        --SAIGEOutputFile=~/SAIGE-hands-on/extdata/myoutput/example.SAIGE.vcf.dosage.txt \
+        --sampleFile=/home/topmed/SAIGE-hands-on/extdata/input/sampleIDindosage.txt \
+        --GMMATmodelFile=/home/topmed/SAIGE-hands-on/extdata/myoutput/example.rda \
+        --varianceRatioFile=/home/topmed/SAIGE-hands-on/extdata/myoutput/example.varianceRatio.txt \
+        --SAIGEOutputFile=/home/topmed/SAIGE-hands-on/extdata/myoutput/example.SAIGE.vcf.dosage.txt \
         --numLinesOutput=2 \
         --IsOutputAFinCaseCtrl=TRUE
 ```
 * SAV
 ```
-Rscript ~/SAIGE-hands-on/extdata/step2_SPAtests.R        \
-        --savFile=~/SAIGE-hands-on/extdata/input/dosage_10markers.sav  \
-        --savFileIndex=~/SAIGE-hands-on/extdata/input/dosage_10markers.sav.s1r \
+Rscript /home/topmed/SAIGE-hands-on/extdata/step2_SPAtests.R        \
+        --savFile=/home/topmed/SAIGE-hands-on/extdata/input/dosage_10markers.sav  \
+        --savFileIndex=/home/topmed/SAIGE-hands-on/extdata/input/dosage_10markers.sav.s1r \
         --minMAF=0.0001 \
         --minMAC=1 \
         --chrom=1 \
-        --sampleFile=~/SAIGE-hands-on/extdata/input/samplefileforbgen_10000samples.txt \
-        --GMMATmodelFile=~/SAIGE-hands-on/extdata/myoutput/example.rda \
-        --varianceRatioFile=~/SAIGE-hands-on/extdata/myoutput/example.varianceRatio.txt \
-        --SAIGEOutputFile=~/SAIGE-hands-on/extdata/myoutput/example.SAIGE.sav.txt \
+        --sampleFile=/home/topmed/SAIGE-hands-on/extdata/input/samplefileforbgen_10000samples.txt \
+        --GMMATmodelFile=/home/topmed/SAIGE-hands-on/extdata/myoutput/example.rda \
+        --varianceRatioFile=/home/topmed/SAIGE-hands-on/extdata/myoutput/example.varianceRatio.txt \
+        --SAIGEOutputFile=/home/topmed/SAIGE-hands-on/extdata/myoutput/example.SAIGE.sav.txt \
         --numLinesOutput=2 \
         --IsOutputAFinCaseCtrl=TRUE
 
