@@ -225,3 +225,7 @@ Rscript /home/topmed/SAIGE-hands-on/extdata/step2_SPAtests.R        \
 
 ```
 
+### Examining output file for step 2
+```
+less -S /home/topmed/SAIGE-hands-on/extdata/myoutput/example.plainDosage.SAIGE.txt
+```
