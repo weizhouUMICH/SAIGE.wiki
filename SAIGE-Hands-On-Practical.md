@@ -231,4 +231,20 @@ less -S /home/topmed/SAIGE-hands-on/extdata/myoutput/example.plainDosage.SAIGE.t
 
 #header
 CHR POS SNPID Allele1 Allele2 AC_Allele2 AF_Allele2 N BETA SE Tstat p.value p.value.NA Is.SPA.converge varT varTstar AF.Cases AF.Controls
+CHR: chromosome
+POS: genome position 
+SNPID: variant ID
+Allele1: Ref allele
+Allele2: Alt allele
+AC_Allele2: allele count of Alt allele
+AF_Allele2: allele frequency of Alt allele
+N: sample size
+BETA: effect size
+SE: standard error of BETA
+Tstat: score statistic
+p.value: p value with SPA applied
+p.value.NA: p value when SPA is not applied
+Is.SPA.converge: whether SPA is converged or not
+varT: estimated variance of score statistic with sample related incorporated
+varTstar: variance of score statistic without sample related incorporated
 ```
