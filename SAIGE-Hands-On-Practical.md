@@ -69,3 +69,5 @@ The option was originally for BGEN file that does not contain sample information
 less -S sampleIDindosage.txt
 ```
 
+3. Model file from step 1
+4. Variance ratio file from step 1
