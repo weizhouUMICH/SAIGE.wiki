@@ -33,9 +33,32 @@ less -S pheno_1000samples.txt
 1. Dosage file
 SAIGE can take in several different formats for dosages: plain text (gzipped file is supported), VCF, BCF and [BGEN](http://www.well.ox.ac.uk/~gav/bgen_format/bgen_format_v1.2.html), and [SAV](https://github.com/statgen/savvy).
 
-plain text file 
+* plain text file 
 ```
 less -S dosage_10markers.txt
 ```
 
-BGEN file 
+* BGEN
+```
+genotype_100markers.bgen
+genotype_100markers.bgen.bgi 
+```
+
+* VCF containing genotypes
+```
+zcat genotype_10markers.vcf.gz | less -S
+genotype_10markers.vcf.gz.tbi
+```
+
+* VCF containing dosages
+```
+zcat dosage_10markers.vcf.gz | less -S
+dosage_10markers.vcf.gz.tbi
+```
+
+* SAV
+```
+dosage_10markers.sav
+dosage_10markers.sav.s1r
+```
+
