@@ -144,7 +144,7 @@ less -S /home/topmed/SAIGE-hands-on/extdata/myoutput/example.varianceRatio.txt
 ### Running step 2
 ```
 #check the help info for step 1
-Rscript ~/SAIGE-hands-on/extdata/step2_SPAtests.R --help
+Rscript /home/topmed/SAIGE-hands-on/extdata/step2_SPAtests.R --help
 ```
 
 * plain text file 
