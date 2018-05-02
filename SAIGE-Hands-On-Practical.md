@@ -3,5 +3,13 @@
 ```command line
 
 ```
-## Examining SAIGE Input files 
 
+## SAIGE contains two steps
+
+
+## Examining SAIGE Input files
+
+Go to the folder for input files
+```command line
+cd ~/SAIGE-hands-on/extdata/input
+```
