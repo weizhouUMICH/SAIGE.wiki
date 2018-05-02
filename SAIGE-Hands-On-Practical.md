@@ -39,6 +39,8 @@ plinkforGRM_1000samples_10kMarkers.bim
 plinkforGRM_1000samples_10kMarkers.fam
 ```
 2. Phenotype file\
+The file can be either space or tab-delimited with a header. It is required that the file contains one column for sample IDs and one column for the phenotype. It may contain columns for non-genetic covariates.
+
 ```
 less -S pheno_1000samples.txt
 ```
