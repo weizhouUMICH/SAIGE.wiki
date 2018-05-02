@@ -1,37 +1,94 @@
-## Login to one of the four vultr servers
+
+## Get Ready 
+
+### Login to one of the four vultr servers
 
 ```command line
 
+```
+### Go to the folder **extdata**
+```command line
+cd ~/SAIGE-hands-on/extdata/
+```
+### Create your own output folder
+```command line
+mkdir myoutput
 ```
 
 ## SAIGE contains two steps
 ![2 steps in SAIGE](https://github.com/weizhouUMICH/img/blob/master/SAIGE2step.png)
 
-## Examining SAIGE Input files
+## Step 1: fitting the null logistic/linear mixed model
+
+
+### Examining input files for step 1
 
 Go to the folder for input files
 ```command line
 cd ~/SAIGE-hands-on/extdata/input
 ```
-#### Step 1
-1. Genotype file (for contructing the genetic relationship matrix)
-You can use plinkFile to specify the genotype file.
+
+1. Genotype file (for contructing the genetic relationship matrix)\
 SAIGE takes the PLINK binary file for the genotypes and assumes the file prefix is the same one for .bed, .bim. and .fam
 ```
 plinkforGRM_1000samples_10kMarkers.bed
 plinkforGRM_1000samples_10kMarkers.bim
 plinkforGRM_1000samples_10kMarkers.fam
 ```
-2. Phenotype file
-We use phenoFile to specify the phenotype file, use phenoCol to specify the column name for the phentoype (e.g. y), use sampleIDColinphenoFile to specify the column name for the sample ids (e.g. IID), use covarColList to specify the column names for covariates (e.g. c("x1","x2"))
-Note: Current version of SAIGE does not support categorical covariates that have more than two categories
-
+2. Phenotype file\
 ```
 less -S pheno_1000samples.txt
 ```
-#### Step 2
-1. Dosage file
-SAIGE can take in several different formats for dosages: plain text (gzipped file is supported), VCF, BCF and [BGEN](http://www.well.ox.ac.uk/~gav/bgen_format/bgen_format_v1.2.html), and [SAV](https://github.com/statgen/savvy).
+### Running step 1
+```
+#check the help info for step 1
+Rscript ~/SAIGE-hands-on/extdata/step1_fitNULLGLMM.R --help
+```
+
+```
+Rscript ~/SAIGE-hands-on/extdata/step1_fitNULLGLMM.R \
+        --plinkFile=~/SAIGE-hands-on/extdata/input/plinkforGRM_1000samples_10kMarkers \
+        --phenoFile=~/SAIGE-hands-on/extdata/input/pheno_1000samples.txt \
+        --phenoCol=y \
+        --covarColList=x1,x2 \
+        --sampleIDColinphenoFile=IID \
+        --traitType=binary \
+        --outputPrefix=~/SAIGE-hands-on/extdata/myoutput/example \
+        --nThreads=4
+```
+### Examining output files for step 1
+1. model file 
+```
+#open R
+R
+#load the model file in R
+load("~/SAIGE-hands-on/extdata/myoutput/example.rda")
+names(modglmm)
+modglmm$theta
+```
+2. association result file for the subset of randomly selected markers
+```
+less -S ~/SAIGE-hands-on/extdata/myoutput/example_30markers.SAIGE.results.txt
+```
+3. variance ratio file
+
+```
+less -S ~/SAIGE-hands-on/extdata/myoutput/example.varianceRatio.txt
+```
+
+
+
+## Step 2: performing association tests
+### Examining input files for step 2
+
+Go to the folder for input files
+```command line
+cd ~/SAIGE-hands-on/extdata/input
+```
+
+1. Dosage file\
+SAIGE can take in several different formats for dosages: plain text (gzipped file is supported), VCF, BCF, [BGEN](http://www.well.ox.ac.uk/~gav/bgen_format/bgen_format_v1.2.html), and [SAV](https://github.com/statgen/savvy).\
+The example dosage files contain 10 markers for 1,000 samples
 
 * plain text file 
 ```
@@ -62,7 +119,7 @@ dosage_10markers.sav
 dosage_10markers.sav.s1r
 ```
 
-2 . Sample file
+2. Sample file\
 This file contains one column for sample IDs corresponding to the sample order in the dosage file. No header is included. 
 The option was originally for BGEN file that does not contain sample information. We will remove this argument for VCF, BCF and SAV in a later version of SAIGE. 
 ```
@@ -70,4 +127,34 @@ less -S sampleIDindosage.txt
 ```
 
 3. Model file from step 1
+```
+~/SAIGE-hands-on/extdata/myoutput/example.rda
+```
+
 4. Variance ratio file from step 1
+```
+less -S ~/SAIGE-hands-on/extdata/myoutput/example.varianceRatio.txt
+```
+
+### Running step 2
+```
+#check the help info for step 1
+Rscript ~/SAIGE-hands-on/extdata/step2_SPAtests.R --help
+```
+
+*plain text file 
+```
+Rscript ~/SAIGE-hands-on/extdata/step2_SPAtests.R \
+        --dosageFile=~/SAIGE-hands-on/extdata/input/dosage_10markers.txt \
+        --dosageFileNrowSkip=1 \
+        --dosageFileNcolSkip=6 \
+        --dosageFilecolnamesSkip=CHR,SNP,CM,POS,EFFECT_ALLELE,ALT_ALLELE \
+        --minMAF=0.0001 \
+        --sampleFile=~/SAIGE-hands-on/extdata/input/sampleIDindosage.txt \
+        --GMMATmodelFile=~/SAIGE-hands-on/extdata/myoutput/example.rda \
+        --varianceRatioFile=~/SAIGE-hands-on/extdata/myoutput/example.varianceRatio.txt \
+        --SAIGEOutputFile=~/SAIGE-hands-on/extdata/myoutput/example.plainDosage.SAIGE.txt \
+        --numLinesOutput=2 \
+        --IsOutputAFinCaseCtrl=TRUE
+```
+
