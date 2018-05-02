@@ -5,7 +5,7 @@
 ```
 
 ## SAIGE contains two steps
-![2 steps in SAIGE](img/SAIGE2step.png)
+![2 steps in SAIGE](https://github.com/weizhouUMICH/img/blob/master/SAIGE2step.png)
 
 ## Examining SAIGE Input files
 
