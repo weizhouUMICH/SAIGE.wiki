@@ -13,3 +13,29 @@ Go to the folder for input files
 ```command line
 cd ~/SAIGE-hands-on/extdata/input
 ```
+#### Step 1
+1. Genotype file (for contructing the genetic relationship matrix)
+You can use plinkFile to specify the genotype file.
+SAIGE takes the PLINK binary file for the genotypes and assumes the file prefix is the same one for .bed, .bim. and .fam
+```
+plinkforGRM_1000samples_10kMarkers.bed
+plinkforGRM_1000samples_10kMarkers.bim
+plinkforGRM_1000samples_10kMarkers.fam
+```
+2. Phenotype file
+We use phenoFile to specify the phenotype file, use phenoCol to specify the column name for the phentoype (e.g. y), use sampleIDColinphenoFile to specify the column name for the sample ids (e.g. IID), use covarColList to specify the column names for covariates (e.g. c("x1","x2"))
+Note: Current version of SAIGE does not support categorical covariates that have more than two categories
+
+```
+less -S pheno_1000samples.txt
+```
+#### Step 2
+1. Dosage file
+SAIGE can take in several different formats for dosages: plain text (gzipped file is supported), [SAV](https://github.com/statgen/savvy), VCF, BCF and SAV format.
+
+plain text file 
+```
+less -S dosage_10markers.txt
+```
+
+BGEN file 
