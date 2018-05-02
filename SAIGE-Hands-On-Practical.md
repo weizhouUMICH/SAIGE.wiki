@@ -231,6 +231,7 @@ less -S /home/topmed/SAIGE-hands-on/extdata/myoutput/example.plainDosage.SAIGE.t
 
 #header
 CHR POS SNPID Allele1 Allele2 AC_Allele2 AF_Allele2 N BETA SE Tstat p.value p.value.NA Is.SPA.converge varT varTstar AF.Cases AF.Controls
+
 CHR: chromosome
 POS: genome position 
 SNPID: variant ID
