@@ -228,4 +228,7 @@ Rscript /home/topmed/SAIGE-hands-on/extdata/step2_SPAtests.R        \
 ### Examining output file for step 2
 ```
 less -S /home/topmed/SAIGE-hands-on/extdata/myoutput/example.plainDosage.SAIGE.txt
+
+#header
+CHR POS SNPID Allele1 Allele2 AC_Allele2 AF_Allele2 N BETA SE Tstat p.value p.value.NA Is.SPA.converge varT varTstar AF.Cases AF.Controls
 ```
