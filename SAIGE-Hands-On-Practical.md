@@ -157,4 +157,17 @@ Rscript ~/SAIGE-hands-on/extdata/step2_SPAtests.R \
         --numLinesOutput=2 \
         --IsOutputAFinCaseCtrl=TRUE
 ```
-
+* BGEN
+```
+Rscript ~/SAIGE-hands-on/extdata/step2_SPAtests.R \
+        --bgenFile=~/SAIGE-hands-on/extdata/input/genotype_100markers.bgen \
+        --bgenFileIndex=~/SAIGE-hands-on/extdata/input/genotype_100markers.bgen.bgi \
+        --minMAF=0.0001 \
+        --minMAC=1 \
+        --sampleFile=~/SAIGE-hands-on/extdata/input/samplefileforbgen_10000samples.txt \
+        --GMMATmodelFile=~/SAIGE-hands-on/extdata/myoutput/example.rda \
+        --varianceRatioFile=~/SAIGE-hands-on/extdata/myoutput/example.varianceRatio.txt \
+        --SAIGEOutputFile=~/SAIGE-hands-on/extdata/myoutput/example.SAIGE.bgen.txt \
+        --numLinesOutput=2 \
+        --IsOutputAFinCaseCtrl=TRUE
+```
