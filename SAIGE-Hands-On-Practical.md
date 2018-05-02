@@ -59,7 +59,7 @@ Rscript /home/topmed/SAIGE-hands-on/extdata/step1_fitNULLGLMM.R \
         --sampleIDColinphenoFile=IID \
         --traitType=binary \
         --outputPrefix=/home/topmed/SAIGE-hands-on/extdata/myoutput/example \
-        --nThreads=4
+        --nThreads=2
 ```
 ### Examining output files for step 1
 1. model file 
