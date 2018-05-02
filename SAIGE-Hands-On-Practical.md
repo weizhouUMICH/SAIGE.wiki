@@ -72,12 +72,12 @@ load("/home/topmed/SAIGE-hands-on/extdata/myoutput/example.rda")
 names(modglmm)
 modglmm$theta
 
-#theta: a vector of length 2. The first element is the dispersion parameter estimate and the second one is the variance component parameter estimate\
-#coefficients: fixed effect parameter estimates\
-#linear.predictors: a vector of length N (N is the sample size) containing linear predictors\
-#fitted.values: a vector of length N (N is the sample size) containing fitted mean values on the original scale\
-#Y: a vector of length N (N is the sample size) containing final working vector\
-#residuals: a vector of length N (N is the sample size) containing residuals on the original scale\
+#theta: a vector of length 2. The first element is the dispersion parameter estimate and the second one is the variance component parameter estimate
+#coefficients: fixed effect parameter estimates
+#linear.predictors: a vector of length N (N is the sample size) containing linear predictors
+#fitted.values: a vector of length N (N is the sample size) containing fitted mean values on the original scale
+#Y: a vector of length N (N is the sample size) containing final working vector
+#residuals: a vector of length N (N is the sample size) containing residuals on the original scale
 ```
 
 2. association result file for the subset of randomly selected markers
