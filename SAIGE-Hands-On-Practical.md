@@ -51,7 +51,7 @@ Rscript ~/SAIGE-hands-on/extdata/step1_fitNULLGLMM.R --help
 ```
 
 ```
-Rscript ~/SAIGE-hands-on/extdata/step1_fitNULLGLMM.R \
+Rscript /home/topmed/SAIGE-hands-on/extdata/step1_fitNULLGLMM.R \
         --plinkFile=/home/topmed/SAIGE-hands-on/extdata/input/plinkforGRM_1000samples_10kMarkers \
         --phenoFile=/home/topmed/SAIGE-hands-on/extdata/input/pheno_1000samples.txt \
         --phenoCol=y \
