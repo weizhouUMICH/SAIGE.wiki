@@ -18,7 +18,7 @@ cd ~/SAIGE-hands-on/extdata/
 mkdir myoutput
 ```
 
-## SAIGE contains two steps
+## SAIGE has two steps
 ![2 steps in SAIGE](https://github.com/weizhouUMICH/img/blob/master/SAIGE2step.png)
 
 ## Step 1: fitting the null logistic/linear mixed model
