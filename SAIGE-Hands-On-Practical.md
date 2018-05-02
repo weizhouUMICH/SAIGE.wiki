@@ -4,7 +4,10 @@
 ### Login to one of the four vultr servers
 
 ```command line
-
+ssh topmed@207.148.9.140
+ssh topmed@144.202.52.253
+ssh topmed@144.202.50.171
+ssh topmed@144.202.59.133
 ```
 ### Go to the folder **extdata**
 ```command line
