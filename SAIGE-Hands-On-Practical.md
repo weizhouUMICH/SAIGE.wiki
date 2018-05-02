@@ -52,13 +52,13 @@ Rscript ~/SAIGE-hands-on/extdata/step1_fitNULLGLMM.R --help
 
 ```
 Rscript ~/SAIGE-hands-on/extdata/step1_fitNULLGLMM.R \
-        --plinkFile=~/SAIGE-hands-on/extdata/input/plinkforGRM_1000samples_10kMarkers \
-        --phenoFile=~/SAIGE-hands-on/extdata/input/pheno_1000samples.txt \
+        --plinkFile=/home/topmed/SAIGE-hands-on/extdata/input/plinkforGRM_1000samples_10kMarkers \
+        --phenoFile=/home/topmed/SAIGE-hands-on/extdata/input/pheno_1000samples.txt \
         --phenoCol=y \
         --covarColList=x1,x2 \
         --sampleIDColinphenoFile=IID \
         --traitType=binary \
-        --outputPrefix=~/SAIGE-hands-on/extdata/myoutput/example \
+        --outputPrefix=/home/topmed/SAIGE-hands-on/extdata/myoutput/example \
         --nThreads=4
 ```
 ### Examining output files for step 1
