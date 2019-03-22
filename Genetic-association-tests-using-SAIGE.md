@@ -16,10 +16,10 @@ Workflow of these tests are almost the same. They use the same step 1 and step 2
 
 SAIGE can be installed in 4 ways. The first 3 ways require installing dependencies first. 
 
-R-3.5.1, gcc >= 5.5.0, cmake 3.8.1
-R packages: Rcpp, RcppArmadillo, RcppParallel, data.table, SPAtest, RcppEigen, Matrix, methods, optparse
+* R-3.5.1, gcc >= 5.5.0, cmake 3.8.1
+* R packages: Rcpp, RcppArmadillo, RcppParallel, data.table, SPAtest, RcppEigen, Matrix, methods, optparse
 
-/extdata/install_packages.R can be used to install the R packages
+** /extdata/install_packages.R can be used to install the R packages
 
 
 1. The binary install file can be downloaded from [SAIGE releases](https://github.com/weizhouUMICH/SAIGE/releases) or from the master branch. Then using the following command line to install SAIGE
