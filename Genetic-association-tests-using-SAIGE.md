@@ -30,7 +30,6 @@ devtools::install_github("weizhouUMICH/SAIGE")
 ```
 docker push wzhou88/saige:0.35.8
 ```
-The Dockerfile that was used for creating the docker image can be found 
 [Dockerfile for creating a docker image for SAIGE](https://github.com/weizhouUMICH/Docker/tree/master/SAIGE)
 
 ```
