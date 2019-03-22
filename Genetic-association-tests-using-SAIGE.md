@@ -32,11 +32,6 @@ docker push wzhou88/saige:0.35.8
 ```
 [Dockerfile for creating a docker image for SAIGE](https://github.com/weizhouUMICH/Docker/tree/master/SAIGE)
 
-```
-### Go to the folder **extdata**
-cd /extdata/
-```
-
 
 ## SAIGE has two steps
 ![2 steps in SAIGE](https://github.com/weizhouUMICH/img/blob/master/SAIGE2step.png)
