@@ -16,18 +16,22 @@ Workflow of these tests are almost the same. They use the same step 1 and step 2
 
 SAIGE can be installed in 3 ways
 
-1. The binary install file can be downloaded from [SAIGE releases](https://github.com/weizhouUMICH/SAIGE/releases). Then using the following command line to install SAIGE
+1. The binary install file can be downloaded from [SAIGE releases](https://github.com/weizhouUMICH/SAIGE/releases) or from the master branch. Then using the following command line to install SAIGE
 
 ```
-R CMD INSTALL SAIGE_0.35.6_R_x86_64-pc-linux-gnu.tar.gz
+R CMD INSTALL SAIGE_XX_R_x86_64-pc-linux-gnu.tar.gz
 ```
 2. Installing using the R library devtools from github
 ```
 devtools::install_github("weizhouUMICH/SAIGE") 
 ```
-3. Using a docker image (created by Juha for Finngen jobs). The docker image can be pulled from 
+3. Using a docker image (Thanks to Juha Karjalainen for sharing the Dockerfile). The docker image can be pulled
 
-
+```
+docker push wzhou88/saige:0.35.8
+```
+The Dockerfile that was used for creating the docker image can be found 
+[Dockerfile for creating a docker image for SAIGE](https://github.com/weizhouUMICH/Docker/tree/master/SAIGE)
 
 ```
 ### Go to the folder **extdata**
