@@ -38,8 +38,8 @@ cd /extdata/
 ## SAIGE has two steps
 ![2 steps in SAIGE](https://github.com/weizhouUMICH/img/blob/master/SAIGE2step.png)
 
-## SAIGE-GENE has two steps, but a sparse GRM and MAC categorical variance ratios are needed for gene-based tests
-
+## Similar to SAIGE, SAIGE-GENE has two steps, but a sparse GRM and MAC categorical variance ratios are needed for gene-based tests
+![2 steps in SAIGE](https://github.com/weizhouUMICH/img/blob/master/saigegene2steps.png)
 
 
 
