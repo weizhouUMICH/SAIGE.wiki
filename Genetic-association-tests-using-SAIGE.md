@@ -275,5 +275,5 @@ Tstat: score statistic
 p.value: p value with SPA applied
 p.value.NA: p value when SPA is not applied
 Is.SPA.converge: whether SPA is converged or not
-varT: estimated variance of score statistic with sample related incorporated
-varTstar: variance of score statistic without sample related incorporated
+varT: estimated variance of score statistic with sample relatedness incorporated
+varTstar: variance of score statistic without sample relatedness incorporated
