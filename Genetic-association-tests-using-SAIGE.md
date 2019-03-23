@@ -57,13 +57,22 @@ docker pull wzhou88/saige:0.35.8
 
 
 ## Example command lines for running SAIGE and SAIGE-GENE
-### The R scripts are can be found in the folder 
+### R scripts are in the folder 
 ```
 cd /extdata/
 ```
+### Input files are in the folder 
+```
+cd /extdata/input
+```
+### Output files are in the folder 
+```
+cd /extdata/output
+```
 
-## Step 0: creating a sparse GRM 
-### This step is only needed for region- and gene-based tests. For analysis with single-variant association tests, Step 0 can be skipped. The sparse GRM only needs to be created once for each data set, e.g. a biobank, and can be used for all different phenotypes as long as all tested samples are included in it. 
+
+### Step 0: creating a sparse GRM 
+#### This step is only needed for region- and gene-based tests. For analysis with single-variant association tests, Step 0 can be skipped. The sparse GRM only needs to be created once for each data set, e.g. a biobank, and can be used for all different phenotypes as long as all tested samples are included in it. 
 
 
 
