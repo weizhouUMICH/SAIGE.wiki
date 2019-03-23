@@ -63,20 +63,24 @@ cd /extdata/
 ```
 ### Input files are in the folder 
 ```
-cd /extdata/input
+/extdata/input
 ```
 ### Output files are in the folder 
 ```
-cd /extdata/output
+/extdata/output
 ```
 
-
 ### Step 0: creating a sparse GRM 
-#### This step is only needed for region- and gene-based tests. For analysis with single-variant association tests, Step 0 can be skipped. The sparse GRM only needs to be created once for each data set, e.g. a biobank, and can be used for all different phenotypes as long as all tested samples are included in it. 
+This step is only needed for region- and gene-based tests. For analysis with single-variant association tests, Step 0 can be skipped. The sparse GRM only needs to be created once for each data set, e.g. a biobank, and can be used for all different phenotypes as long as all tested samples are included in it. 
 
-
-
-
+```
+Rscript createSparseGRM.R	\
+	--plinkFile=./input/nfam_100_nindep_0_step1_includeMoreRareVariants_poly \
+	--nThreads=4  \
+	--outputPrefix=./output/sparseGRM	\
+	--numRandomMarkerforSparseKin=1000	\
+	--relatednessCutoff=0.125
+```
 
 
 
