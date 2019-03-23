@@ -56,6 +56,20 @@ docker pull wzhou88/saige:0.35.8
 ![2 steps in SAIGE](https://github.com/weizhouUMICH/img/blob/master/saigegene2steps.png)
 
 
+## Example command lines for running SAIGE and SAIGE-GENE
+### The R scripts are can be found in the folder 
+```
+cd /extdata/
+```
+
+## Step 0: creating a sparse GRM 
+### This step is only needed for region- and gene-based tests. For analysis with single-variant association tests, Step 0 can be skipped. The sparse GRM only needs to be created once for each data set, e.g. a biobank, and can be used for all different phenotypes as long as all tested samples are included in it. 
+
+
+
+
+
+
 
 ## Step 1: fitting the null logistic/linear mixed model
 
