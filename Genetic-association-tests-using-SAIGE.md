@@ -57,7 +57,7 @@ docker pull wzhou88/saige:0.35.8
 
 
 ## Example command lines for running SAIGE and SAIGE-GENE
-### R scripts are in the folder 
+### Scripts are in the folder /extdata/ and in the file cmd.sh
 ```
 cd /extdata/
 ```
