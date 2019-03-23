@@ -57,7 +57,7 @@ docker pull wzhou88/saige:0.35.8
 
 
 ## Example command lines for running SAIGE and SAIGE-GENE
-### Scripts are in the folder /extdata/ and in the file cmd.sh
+Scripts are in the folder /extdata/ and command lines can be found in the file cmd.sh
 ```
 cd /extdata/
 ```
@@ -78,7 +78,7 @@ Rscript createSparseGRM.R	\
 	--plinkFile=./input/nfam_100_nindep_0_step1_includeMoreRareVariants_poly \
 	--nThreads=4  \
 	--outputPrefix=./output/sparseGRM	\
-	--numRandomMarkerforSparseKin=1000	\
+	--numRandomMarkerforSparseKin=2000	\
 	--relatednessCutoff=0.125
 ```
 
