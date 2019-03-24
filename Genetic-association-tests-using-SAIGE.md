@@ -1,3 +1,28 @@
+- [Overview](#overview)
+- [Installing SAIGE](#installing-saige)
+- [Flowchart](#flowchart)
+  * [SAIGE](#saige)
+  * [SAIGE-GENE](#saige-gene)
+- [Running SAIGE and SAIGE-GENE](#running-saige-and-saige-gene)
+  * [Single variant association tests](#single-variant-association-tests)
+    + [Step 1: fitting the null logistic/linear mixed model](#step-1--fitting-the-null-logistic-linear-mixed-model)
+      - [Input files](#input-files)
+      - [Output files](#output-files)
+    + [Step 2: performing the single-variant association tests](#step-2--performing-the-single-variant-association-tests)
+      - [Input files](#input-files-1)
+      - [Output file](#output-file)
+  * [Region- or gene-based association tests (SAIGE-GENE)](#region--or-gene-based-association-tests--saige-gene-)
+    + [Step 0: creating a sparse GRM](#step-0--creating-a-sparse-grm)
+      - [Input file](#input-file)
+      - [Output files](#output-files-1)
+    + [Step 1: fitting the null logistic/linear mixed model](#step-1--fitting-the-null-logistic-linear-mixed-model-1)
+      - [Input files](#input-files-2)
+      - [Output files](#output-files-2)
+    + [Step 2: performing the region- or gene-based association tests](#step-2--performing-the-region--or-gene-based-association-tests)
+      - [Input files](#input-files-3)
+      - [Output files](#output-files-3)
+
+
 ## Overview
 
 SAIGE version > 0.35.6 supports single-variant association tests, gene-based tests (SKAT-O, SKAT, BURDEN), as well as conditional analysis based on summary statistics for both single variant and gene-based tests. 
@@ -49,19 +74,24 @@ docker pull wzhou88/saige:0.35.8
 [Dockerfile for creating a docker image for SAIGE](https://github.com/weizhouUMICH/Docker/tree/master/SAIGE)
 
 
-## SAIGE has two steps
+## Flowchart
+SAIGE and SAIGE-GENE can work for both binary and quantitative traits.  
+### SAIGE
 ![2 steps in SAIGE](https://github.com/weizhouUMICH/img/blob/master/SAIGE2step.png)
 
-## Similar to SAIGE, SAIGE-GENE has two steps, but a sparse GRM and MAC categorical variance ratios are needed for gene-based tests
+### SAIGE-GENE
 ![2 steps in SAIGE-GENE](https://github.com/weizhouUMICH/img/blob/master/saigegene2steps.png)
 
 
-## Example command lines for running SAIGE and SAIGE-GENE
+## Running SAIGE and SAIGE-GENE
 Scripts are in the folder __extdata/__ and command lines are in the file __cmd.sh__
 ```
 cd /extdata/
 less -S cmd.sh
 ```
+Input files are in the folder __extdata/input__ <br/>
+Output files are in the folder __extdata/output__
+
 To obtain help information of the scripts that call functions in the SAIGE library
 ```
 Rscript createSparseGRM.R --help
@@ -77,15 +107,6 @@ library(SAIGE)
 ?createSparseGRM
 ?fitNULLGLMM
 ?SPAGMMATtest
-```
-
-### Input files are in the folder 
-```
-./input
-```
-### Output files are in the folder 
-```
-./output
 ```
 
 ### Single variant association tests
