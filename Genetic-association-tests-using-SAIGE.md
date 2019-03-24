@@ -203,7 +203,7 @@ less -S ./output/example_quantitative.varianceRatio.txt
 #### Step 2: performing the single-variant association tests
 * For **binary traits**, saddle point approximation is used to account for case-control imbalance. 
 * Four different file formats for dosages/genotypes of genetic variants to be tested can be used: VCF, [BGEN](https://bitbucket.org/gavinband/bgen/overview), [SAV](https://github.com/statgen/savvy), plain text
-* Conditional analysis based summary stats can be performed (--condition=chr:pos_ref/alt) can be performed in step 2 with dosage/genotype input file formats VCF, BGEN and SAV.
+* Conditional analysis based summary stats can be performed (--condition) can be performed in step 2 with dosage/genotype input file formats VCF, BGEN and SAV. 
 * To test a subset of markers, 
 * * both variant IDs and range of chromosome positions can be specified for BGEN input (--idstoExcludeFile, --idstoIncludeFile, --rangestoExcludeFile, --rangestoIncludeFile)
 * * range chromosome positions can be specified for VCF/SAV input (--chrom, --start, --end). 
@@ -252,7 +252,7 @@ Rscript step2_SPAtests.R        \
 
 
 #conditional analysis
-## --condition = Genetic marker ids (chr:pos_ref/alt) seperated by comma. e.g.chr3:101651171_C/T,chr3:101651186_G/A, Note that currently conditional analysis is only for vcf/sav and bgen input.
+## --condition = Genetic marker ids (chr:pos_ref/alt for vcf/sav or marker id for bgen) seperated by comma. e.g.chr3:101651171_C/T,chr3:101651186_G/A, Note that currently conditional analysis is only for vcf/sav and bgen input.
 Rscript step2_SPAtests.R        \
         --vcfFile=./input/genotype_10markers.missingness.vcf.gz \
         --vcfFileIndex=./input/genotype_10markers.missingness.vcf.gz.tbi \
@@ -540,7 +540,7 @@ NOTE: the file contains the sparse Sigma matrix, which is ** NOT ** the sparse G
 * Each line is for one gene/set of variants. The first element is for gene/set name. 
 * The rest of the line is for variant ids included in this gene/set. For vcf/sav, the genetic marker ids are in the format chr:pos_ref/alt. For bgen, the genetic marker ids should match the ids in the bgen file. Each element in the line is separated by tab.
 * IsSingleVarinGroupTest=TRUE is to perform single-variant assoc tests as well for markers included in the gene-based tests
-* Same as the single-variant assoc tests, conditional analysis based summary stats can be performed (--condition=chr:pos_ref/alt) can be performed in step 2 with dosage/genotype input file formats VCF, BGEN and SAV.
+* Same as the single-variant assoc tests, conditional analysis based summary stats can be performed (--condition) can be performed in step 2 with dosage/genotype input file formats VCF, BGEN and SAV.
 ```
 Rscript step2_SPAtests.R \
         --vcfFile=./input/genotype_10markers.vcf.gz \
