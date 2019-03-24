@@ -160,6 +160,8 @@ SAIGE takes the PLINK binary file for the genotypes and assumes the file prefix 
 2. Phenotype file (contains non-genetic covariates if any)
 The file can be either space or tab-delimited with a header. It is required that the file contains one column for sample IDs and one column for the phenotype. It may contain columns for non-genetic covariates.
 
+Note: Current version of SAIGE does not support categorical covariates that have more than two categories
+
 ```
 less -S ./input/pheno_1000samples.txt_withdosages_withBothTraitTypes.txt
 ```
