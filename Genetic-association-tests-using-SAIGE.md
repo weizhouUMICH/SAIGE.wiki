@@ -53,25 +53,364 @@ docker pull wzhou88/saige:0.35.8
 ![2 steps in SAIGE](https://github.com/weizhouUMICH/img/blob/master/SAIGE2step.png)
 
 ## Similar to SAIGE, SAIGE-GENE has two steps, but a sparse GRM and MAC categorical variance ratios are needed for gene-based tests
-![2 steps in SAIGE](https://github.com/weizhouUMICH/img/blob/master/saigegene2steps.png)
+![2 steps in SAIGE-GENE](https://github.com/weizhouUMICH/img/blob/master/saigegene2steps.png)
 
 
 ## Example command lines for running SAIGE and SAIGE-GENE
-Scripts are in the folder /extdata/ and command lines can be found in the file cmd.sh
+Scripts are in the folder __extdata/__ and command lines are in the file __cmd.sh__
 ```
 cd /extdata/
+less -S cmd.sh
 ```
+To obtain help information of the scripts that call functions in the SAIGE library
+```
+Rscript createSparseGRM.R --help
+Rscript step1_fitNULLGLMM.R --help
+Rscript step2_SPAtests.R --help
+```
+
+To obtain help information of functions in the SAIGE library
+```
+#open R
+R
+library(SAIGE)
+?createSparseGRM
+?fitNULLGLMM
+?SPAGMMATtest
+```
+
 ### Input files are in the folder 
 ```
-/extdata/input
+./input
 ```
 ### Output files are in the folder 
 ```
-/extdata/output
+./output
 ```
 
+### Single variant association tests
+For single-variant association tests, sparse GRM and categorical variance ratios are **NOT** needed. Randomly selected markers with MAC >= 20 are used to estimate the variance ratio <br/>
+
+#### Step 1: fitting the null logistic/linear mixed model
+* For **binary traits**, a null logistic mixed model will be fitted (*--traitType=binary*).  <br/>
+* For **quantitative traits**, a null linear mixed model will be fitted (*--traitType=quantitative*) and needs to be inverse normalized (*--invNormalize=TRUE*) <br/>
+
+```
+#check the help info for step 1
+Rscript step1_fitNULLGLMM.R --help
+```
+
+```
+#For Binary traits:
+Rscript step1_fitNULLGLMM.R     \
+        --plinkFile=./input/nfam_100_nindep_0_step1_includeMoreRareVariants_poly \
+        --phenoFile=./input/pheno_1000samples.txt_withdosages_withBothTraitTypes.txt \
+        --phenoCol=y_binary \
+        --covarColList=x1,x2 \
+        --sampleIDColinphenoFile=IID \
+        --traitType=binary        \
+        --outputPrefix=./output/example_binary \
+        --nThreads=4 \
+        --LOCO=FALSE
+
+#For quantitative traits, if not normally distributed, inverse normalization needs to be specified to be TRUE --invNormalize=TRUE
+Rscript step1_fitNULLGLMM.R     \
+        --plinkFile=./input/nfam_100_nindep_0_step1_includeMoreRareVariants_poly \
+        --phenoFile=./input/pheno_1000samples.txt_withdosages_withBothTraitTypes.txt \
+        --phenoCol=y_quantitative \
+        --covarColList=x1,x2 \
+        --sampleIDColinphenoFile=IID \
+        --traitType=quantitative       \
+	--invNormalize=TRUE	\
+        --outputPrefix=./output/example_quantitative \
+        --nThreads=4 \
+        --LOCO=FALSE	\
+	--tauInit=1,0
+```
+##### Input files
+1. Genotype file for constructing the genetic relationship matrix (GRM)  <br/> 
+SAIGE takes the PLINK binary file for the genotypes and assumes the file prefix is the same one for .bed, .bim. and .fam
+```
+./input/nfam_100_nindep_0_step1_includeMoreRareVariants_poly.bed
+./input/nfam_100_nindep_0_step1_includeMoreRareVariants_poly.bim
+./input/nfam_100_nindep_0_step1_includeMoreRareVariants_poly.fam
+```
+
+2. Phenotype file (contains non-genetic covariates if any)
+The file can be either space or tab-delimited with a header. It is required that the file contains one column for sample IDs and one column for the phenotype. It may contain columns for non-genetic covariates.
+
+```
+less -S ./input/pheno_1000samples.txt_withdosages_withBothTraitTypes.txt
+```
+
+##### Output files
+1. model file
+```
+./output/example_quantitative.rda
+```
+```
+#open R
+R
+#load the model file in R
+load("./output/example_quantitative.rda")
+names(modglmm)
+modglmm$theta
+
+#theta: a vector of length 2. The first element is the dispersion parameter estimate and the second one is the variance component parameter estimate
+#coefficients: fixed effect parameter estimates
+#linear.predictors: a vector of length N (N is the sample size) containing linear predictors
+#fitted.values: a vector of length N (N is the sample size) containing fitted mean values on the original scale
+#Y: a vector of length N (N is the sample size) containing final working vector
+#residuals: a vector of length N (N is the sample size) containing residuals on the original scale
+#sampleID: a vector of length N (N is the sample size) containing sample IDs used to fit the null model
+```
+
+2. association result file for the subset of randomly selected markers
+```
+less -S ./output/example_quantitative_30markers.SAIGE.results.txt
+```
+
+3. variance ratio file
+```
+less -S ./output/example_quantitative.varianceRatio.txt
+```
+
+#### Step 2: : performing the single-variant association tests
+* For **binary traits**, saddle point approximation is used to account for case-control imbalance. 
+* Four different file formats for dosages/genotypes of genetic variants to be tested can be used: VCF, [BGEN](https://bitbucket.org/gavinband/bgen/overview), [SAV](https://github.com/statgen/savvy), plain text
+* Conditional analysis based summary stats can be performed (--condition=chr:pos_ref/alt) can be performed in step 2 with dosage/genotype input file formats VCF, BGEN and SAV.
+* To test a subset of markers, 
+* * both variant IDs and range of chromosome positions can be specified for BGEN input (--idstoExcludeFile, --idstoIncludeFile, --rangestoExcludeFile, --rangestoIncludeFile)
+* * range chromosome positions can be specified for VCF/SAV input (--chrom, --start, --end). 
+* For VCF/SAV input, --chrom must be specified and the string needs to be exactly the same as in the VCF/SAV, such as "01" or "chr1".  
+* For VCF/SAV input, --vcfField=DS to test dosages and  --vcfField=GT to test genotypes
+* To drop samples with missing genotypes/dosages, --IsDropMissingDosages=TRUE, if FALSE, missing genotypes/dosages will be mean imputed. **NOTE: this option has not been extensively tested yet. **
+
+
+```
+#check the help info for step 2
+Rscript step2_SPAtests.R --help
+```
+```
+#perform the single-variant association tests
+#for binary traits, --IsOutputAFinCaseCtrl=TRUE can be specified to output allele frequencies in cases and controls
+Rscript step2_SPAtests.R	\
+        --vcfFile=./input/genotype_10markers.missingness.vcf.gz \
+        --vcfFileIndex=./input/genotype_10markers.missingness.vcf.gz.tbi \
+        --vcfField=GT \
+        --chrom=1 \
+        --minMAF=0.0001 \
+        --minMAC=1 \
+        --sampleFile=./input/sampleIDindosage.txt \
+        --GMMATmodelFile=./output/example_binary.rda \
+        --varianceRatioFile=./output/example_binary.varianceRatio.txt \
+        --SAIGEOutputFile=./output/example_binary.SAIGE.vcf.genotype.txt \
+        --numLinesOutput=2 \
+        --IsOutputAFinCaseCtrl=TRUE
+
+##drop samples with missing genotypes/dosages
+##--IsDropMissingDosages=TRUE
+Rscript step2_SPAtests.R        \
+        --vcfFile=./input/genotype_10markers.missingness.vcf.gz \
+        --vcfFileIndex=./input/genotype_10markers.missingness.vcf.gz.tbi \
+        --vcfField=GT \
+        --chrom=1 \
+        --minMAF=0.0001 \
+        --minMAC=1 \
+        --sampleFile=./input/sampleIDindosage.txt \
+        --GMMATmodelFile=./output/example_binary.rda \
+        --varianceRatioFile=./output/example_binary.varianceRatio.txt \
+        --SAIGEOutputFile=./output/example_binary.SAIGE.vcf.genotype.dropmissing.txt \
+        --numLinesOutput=2 \
+        --IsOutputAFinCaseCtrl=TRUE	\
+	--IsDropMissingDosages=TRUE    
+
+
+#conditional analysis
+## --condition = Genetic marker ids (chr:pos_ref/alt) seperated by comma. e.g.chr3:101651171_C/T,chr3:101651186_G/A, Note that currently conditional analysis is only for vcf/sav and bgen input.
+Rscript step2_SPAtests.R        \
+        --vcfFile=./input/genotype_10markers.missingness.vcf.gz \
+        --vcfFileIndex=./input/genotype_10markers.missingness.vcf.gz.tbi \
+        --vcfField=GT \
+        --chrom=1 \
+        --minMAF=0.0001 \
+        --minMAC=1 \
+        --sampleFile=./input/sampleIDindosage.txt \
+        --GMMATmodelFile=./output/example_binary.rda \
+        --varianceRatioFile=./output/example_binary.varianceRatio.txt \
+        --SAIGEOutputFile=./output/example_binary.SAIGE.vcf.genotype.dropmissing.txt \
+        --numLinesOutput=2 \
+        --IsOutputAFinCaseCtrl=TRUE     \
+	--IsDropMissingDosages=TRUE	\
+	--condition=1:4_A/C
+
+#plain text input for dosages
+Rscript step2_SPAtests.R \
+        --dosageFile=./input/dosage_10markers.txt \
+        --dosageFileNrowSkip=1 \
+        --dosageFileNcolSkip=6 \
+        --dosageFilecolnamesSkip=CHR,SNP,CM,POS,EFFECT_ALLELE,ALT_ALLELE \
+        --minMAF=0.0001 \
+        --sampleFile=./input/sampleIDindosage.txt \
+        --GMMATmodelFile=./output/example.rda \
+        --varianceRatioFile=./output/example.varianceRatio.txt \
+        --SAIGEOutputFile=./output/example.plainDosage.SAIGE.txt \
+        --numLinesOutput=2 \
+        --IsOutputAFinCaseCtrl=TRUE
+
+#bgen for dosages
+Rscript step2_SPAtests.R \
+        --bgenFile=./input/genotype_100markers.bgen \
+        --bgenFileIndex=./input/genotype_100markers.bgen.bgi \
+        --minMAF=0.0001 \
+        --minMAC=1 \
+        --sampleFile=./input/samplefileforbgen_10000samples.txt \
+        --GMMATmodelFile=./output/example.rda \
+        --varianceRatioFile=./output/example.varianceRatio.txt \
+        --SAIGEOutputFile=./output/example.SAIGE.bgen.txt \
+        --numLinesOutput=2 \
+        --IsOutputAFinCaseCtrl=TRUE
+
+#VCF containing genotypes
+Rscript step2_SPAtests.R \
+        --vcfFile=./input/genotype_10markers.vcf.gz \
+        --vcfFileIndex=./input/genotype_10markers.vcf.gz.tbi \
+        --vcfField=GT \
+        --chrom=1 \
+        --minMAF=0.0001 \
+        --minMAC=1 \
+        --sampleFile=./input/sampleIDindosage.txt \
+        --GMMATmodelFile=./output/example.rda \
+        --varianceRatioFile=./output/example.varianceRatio.txt \
+        --SAIGEOutputFile=./output/example.SAIGE.vcf.genotype.txt \
+        --numLinesOutput=2 \
+        --IsOutputAFinCaseCtrl=TRUE
+
+#VCF containing dosages
+Rscript step2_SPAtests.R \
+        --vcfFile=./input/dosage_10markers.vcf.gz \
+        --vcfFileIndex=./input/dosage_10markers.vcf.gz.tbi \
+        --vcfField=DS \
+        --chrom=1 \
+        --minMAF=0.0001 \
+        --minMAC=1 \
+        --sampleFile=./input/sampleIDindosage.txt \
+        --GMMATmodelFile=./output/example.rda \
+        --varianceRatioFile=./output/example.varianceRatio.txt \
+        --SAIGEOutputFile=./output/example.SAIGE.vcf.dosage.txt \
+        --numLinesOutput=2 \
+        --IsOutputAFinCaseCtrl=TRUE
+
+# SAV for dosages
+Rscript step2_SPAtests.R        \
+        --savFile=./input/dosage_10markers.sav  \
+        --savFileIndex=./input/dosage_10markers.sav.s1r \
+        --vcfField=DS \
+        --minMAF=0.0001 \
+        --minMAC=1 \
+        --chrom=1 \
+        --sampleFile=./input/samplefileforbgen_10000samples.txt \
+        --GMMATmodelFile=./output/example.rda \
+        --varianceRatioFile=./output/example.varianceRatio.txt \
+        --SAIGEOutputFile=./output/example.SAIGE.sav.txt \
+        --numLinesOutput=2 \
+        --IsOutputAFinCaseCtrl=TRUE
+```
+
+##### Input files
+1. Dosage file
+SAIGE can take in several different formats for dosages: plain text (gzipped file is supported), VCF, BCF, [BGEN](http://www.well.ox.ac.uk/~gav/bgen_format/bgen_format_v1.2.html), and [SAV](https://github.com/statgen/savvy).\
+The example dosage files contain 10 markers for 1,000 samples
+
+* plain text file 
+```
+less -S dosage_10markers.txt
+```
+
+* BGEN
+```
+genotype_100markers.bgen
+genotype_100markers.bgen.bgi 
+```
+
+* VCF containing genotypes
+```
+zcat genotype_10markers.vcf.gz | less -S
+genotype_10markers.vcf.gz.tbi
+```
+
+* VCF containing dosages
+```
+zcat dosage_10markers.vcf.gz | less -S
+dosage_10markers.vcf.gz.tbi
+```
+
+* SAV
+```
+dosage_10markers.sav
+dosage_10markers.sav.s1r
+```
+
+2. Sample file
+This file contains one column for sample IDs corresponding to the sample order in the dosage file. **No header is included.** 
+The option was originally for BGEN file that does not contain sample information. 
+
+```
+less -S sampleIDindosage.txt
+```
+
+3. Model file from step 1
+```
+./output/example.rda
+```
+
+4. Variance ratio file from step 1
+```
+./output/example.varianceRatio.txt
+```
+
+##### Output file
+A file with association test results
+```
+less -S ./output/example.SAIGE.vcf.dosage.txt
+```
+NOTE:
+* If the input format of dosages is plain text. The first several columns for header are provided by the user.
+* For plain text input for dosage/genotypes, association results are for the allele whose dosages/genotypes are provides. For VCF, BCF, SAV, or BGEN input,  association results are for Allele2. 
+* For binary traits, the header of the output file: 
+``` CHR POS SNPID Allele1 Allele2 AC_Allele2 AF_Allele2 imputationInfo N BETA SE Tstat p.value p.value.NA Is.SPA.converge varT varTstar AF.Cases AF.Controls ```
+* For quantitative traits, the header of the output file: 
+``` CHR POS SNPID Allele1 Allele2 AC_Allele2 AF_Allele2 imputationInfo N BETA SE Tstat p.value varT varTstar```
+```
+CHR: chromosome
+POS: genome position 
+SNPID: variant ID
+Allele1: allele 1
+Allele2: allele 2
+AC_Allele2: allele count of allele 2
+AF_Allele2: allele frequency of allele 2
+imputationInfo: imputation info. If not in dosage/genotype input file, will output 1
+N: sample size
+BETA: effect size of allele 2
+SE: standard error of BETA
+Tstat: score statistic of allele 2
+p.value: p value (with SPA applied for binary traits)
+p.value.NA: p value when SPA is not applied (only for binary traits)
+Is.SPA.converge: whether SPA is converged or not (only for binary traits)
+varT: estimated variance of score statistic with sample relatedness incorporated
+varTstar: variance of score statistic without sample relatedness incorporated
+AF.Cases: allele frequency of allele 2 in cases (only for binary traits and if --IsOutputAFinCaseCtrl=TRUE)
+AF.Controls: allele frequency of allele 2 in controls (only for binary traits and if --IsOutputAFinCaseCtrl=TRUE)
+Tstat_cond, p.value_cond, varT_cond, BETA_cond, SE_cond: summary stats for conditional analysis
+```
+
+
+
+
+
+
 ### Step 0: creating a sparse GRM 
-This step is only needed for region- and gene-based tests. For analysis with single-variant association tests, Step 0 can be skipped. The sparse GRM only needs to be created once for each data set, e.g. a biobank, and can be used for all different phenotypes as long as all tested samples are included in it. 
+Note: This step is only needed for region- and gene-based tests (SAIGE-GENE). For analysis with single-variant association tests, Step 0 can be skipped. <br/> The sparse GRM only needs to be created once for each data set, e.g. a biobank, and can be used for all different phenotypes as long as all tested samples are included in it. 
 
 ```
 Rscript createSparseGRM.R	\
@@ -82,19 +421,49 @@ Rscript createSparseGRM.R	\
 	--relatednessCutoff=0.125
 ```
 
+#### Input file
+Genotype file for constructing the genetic relationship matrix  <br/> 
+SAIGE takes the PLINK binary file for the genotypes and assumes the file prefix is the same one for .bed, .bim. and .fam
+```
+nfam_100_nindep_0_step1_includeMoreRareVariants_poly.bed
+nfam_100_nindep_0_step1_includeMoreRareVariants_poly.bim
+nfam_100_nindep_0_step1_includeMoreRareVariants_poly.fam
+```
+#### Output files
+1. a file storing the sparse GRM
+```
+sparseGRM_relatednessCutoff_0.125_1000_randomMarkersUsed.sparseGRM.mtx
+```
+The sparse GRM file can be opened using the *readMM* function in the R library *Matrix* 
 
-
-## Step 1: fitting the null logistic/linear mixed model
-
-
-### Examining input files for step 1
-
-Go to the folder for input files
-```command line
-cd /home/topmed/SAIGE-hands-on/extdata/input
+2. a file storing IDs of the samples in the sparse GRM
+```
+sparseGRM_relatednessCutoff_0.125_1000_randomMarkersUsed.sparseGRM.mtx.sampleIDs.txt
 ```
 
-1. Genotype file (for contructing the genetic relationship matrix)\
+
+### Step 1: fitting the null logistic/linear mixed model
+* For **binary traits**, a null logistic mixed model will be fitted (*--traitType=binary*).  <br/>
+   For **single-variant association tests**, sparse GRM and categorical variance ratios are not needed. Randomly selected markers with MAC >= 20 are used to estimate the variance ratio <br/>
+```
+#step 1: fit the NULL glmm 
+Rscript step1_fitNULLGLMM.R     \
+        --plinkFile=./input/nfam_100_nindep_0_step1_includeMoreRareVariants_poly \
+        --phenoFile=./input/pheno_1000samples.txt_withdosages_withBothTraitTypes.txt \
+        --phenoCol=y_binary \
+        --covarColList=x1,x2 \
+        --sampleIDColinphenoFile=IID \
+        --traitType=binary        \
+        --outputPrefix=./output/example_binary \
+        --nThreads=4 \
+        --LOCO=FALSE
+```
+
+
+
+* For **quantitative traits**, a null linear mixed model will be fitted (*--traitType=quantitative*) and needs to be inverse normalized (*--invNormalize=TRUE*) <br/>
+
+1. Genotype file (for constructing the genetic relationship matrix)\
 SAIGE takes the PLINK binary file for the genotypes and assumes the file prefix is the same one for .bed, .bim. and .fam
 ```
 plinkforGRM_1000samples_10kMarkers.bed
@@ -125,32 +494,6 @@ Rscript /home/topmed/SAIGE-hands-on/extdata/step1_fitNULLGLMM.R \
         --nThreads=2
 ```
 ### Examining output files for step 1
-1. model file 
-```
-#open R
-R
-#load the model file in R
-load("/home/topmed/SAIGE-hands-on/extdata/myoutput/example.rda")
-names(modglmm)
-modglmm$theta
-
-#theta: a vector of length 2. The first element is the dispersion parameter estimate and the second one is the variance component parameter estimate
-#coefficients: fixed effect parameter estimates
-#linear.predictors: a vector of length N (N is the sample size) containing linear predictors
-#fitted.values: a vector of length N (N is the sample size) containing fitted mean values on the original scale
-#Y: a vector of length N (N is the sample size) containing final working vector
-#residuals: a vector of length N (N is the sample size) containing residuals on the original scale
-```
-
-2. association result file for the subset of randomly selected markers
-```
-less -S /home/topmed/SAIGE-hands-on/extdata/myoutput/example_30markers.SAIGE.results.txt
-```
-3. variance ratio file
-
-```
-less -S /home/topmed/SAIGE-hands-on/extdata/myoutput/example.varianceRatio.txt
-```
 
 
 
