@@ -73,6 +73,13 @@ docker pull wzhou88/saige:0.35.8.1
 ```
 [Dockerfile for creating a docker image for SAIGE](https://github.com/weizhouUMICH/Docker/tree/master/SAIGE)
 
+Functions can be called
+```
+step1_fitNULLGLMM.R --help
+step2_SPAtests.R --help
+createSparseGRM.R --help
+```
+
 * Previous versions of SAIGE installation files are here https://www.dropbox.com/sh/zmlu1llpxd66pjl/AADFqdssvOBjbWZch6Q9zYNaa?dl=0
 
 
