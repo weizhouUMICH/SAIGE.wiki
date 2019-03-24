@@ -73,6 +73,8 @@ docker pull wzhou88/saige:0.35.8
 ```
 [Dockerfile for creating a docker image for SAIGE](https://github.com/weizhouUMICH/Docker/tree/master/SAIGE)
 
+* Previous versions of SAIGE installation files are here https://www.dropbox.com/sh/zmlu1llpxd66pjl/AADFqdssvOBjbWZch6Q9zYNaa?dl=0
+
 
 ## Flowchart
 SAIGE and SAIGE-GENE can work for both binary and quantitative traits.  
