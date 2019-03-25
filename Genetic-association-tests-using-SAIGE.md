@@ -61,7 +61,7 @@ devtools::install_github("weizhouUMICH/SAIGE")
 ```
 src_branch=master
 repo_src_url=https://github.com/weizhouUMICH/SAIGE
-git clone --depth 0 -b $src_branch $repo_src_url
+git clone --depth 1 -b $src_branch $repo_src_url
 
 R CMD INSTALL SAIGE
 ```
