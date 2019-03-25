@@ -514,9 +514,11 @@ Rscript step1_fitNULLGLMM.R     \
 ```
 
 ##### Input files
-1. (same as step 1 for single-variant assoc tests and step 0) Genotype file for constructing the genetic relationship matrix in the plink format <br/> 
 
-2. a file storing the sparse GRM (optional, output by step 0)
+1. (same as step 1 for single-variant assoc tests and step 0) <br/> 
+Genotype file for constructing the genetic relationship matrix in the plink format <br/> 
+
+2. a file storing the sparse GRM (optional, output by step 0) 
 ```
 sparseGRM_relatednessCutoff_0.125_1000_randomMarkersUsed.sparseGRM.mtx
 ```
@@ -527,12 +529,12 @@ The sparse GRM file can be opened using the *readMM* function in the R library *
 sparseGRM_relatednessCutoff_0.125_1000_randomMarkersUsed.sparseGRM.mtx.sampleIDs.txt
 ```
 
-##### Output files
-* same as the step 1 output by SAIGE for single-variant association tests
+##### Output files 
+* same as the step 1 output by SAIGE for single-variant association tests <br/>
 
-1. model file 
-2. association result file for the subset of randomly selected markers 
-3. variance ratio file
+1. model file <br/>
+2. association result file for the subset of randomly selected markers <br/>
+3. variance ratio file <br/>
 
 * specific to SAIGE-GENE
 
@@ -589,7 +591,7 @@ Rscript step2_SPAtests.R \
 ```
 
 ##### Input files
-* same as the step 1 input by SAIGE for single-variant association tests
+* same as [step 1 input by SAIGE for single-variant association tests](https://github.com/weizhouUMICH/SAIGE/wiki/Genetic-association-tests-using-SAIGE#input-files-1)
 
 1. Dosage file <br/>
 SAIGE-GENE can take in VCF, BCF, [BGEN](http://www.well.ox.ac.uk/~gav/bgen_format/bgen_format_v1.2.html), and [SAV](https://github.com/statgen/savvy). The plain text dosage/genotype input does not work. 
