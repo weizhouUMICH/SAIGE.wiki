@@ -383,7 +383,7 @@ dosage_10markers.sav
 dosage_10markers.sav.s1r
 ```
 
-2. Sample file
+2. Sample file <br\>
 This file contains one column for sample IDs corresponding to the sample order in the dosage file. **No header is included.** 
 The option was originally for BGEN file that does not contain sample information. 
 
@@ -591,12 +591,30 @@ Rscript step2_SPAtests.R \
 ##### Input files
 * same as the step 1 input by SAIGE for single-variant association tests
 
-1. Dosage file 
+1. Dosage file <br/>
 SAIGE-GENE can take in VCF, BCF, [BGEN](http://www.well.ox.ac.uk/~gav/bgen_format/bgen_format_v1.2.html), and [SAV](https://github.com/statgen/savvy). The plain text dosage/genotype input does not work. 
+
+2. Sample file <br/>
+This file contains one column for sample IDs corresponding to the sample order in the dosage file. **No header is included.** 
+The option was originally for BGEN file that does not contain sample information. 
+
+```
+less -S sampleIDindosage.txt
+```
+
+3. Model file from step 1 <br/>
+```
+./output/example.rda
+```
+
+4. Variance ratio file from step 1 <br/>
+```
+./output/example.varianceRatio.txt
+```
 
 * specific to SAIGE-GENE
 
-2. group file 
+5. Group file <br/>
 Each line is for one gene/set of variants. The first element is for gene/set name. <br/>
 The rest of the line is for variant ids included in this gene/set. For vcf/sav, the genetic marker ids are in the format chr:pos_ref/alt. For bgen, the genetic marker ids should match the ids in the bgen file. Each element in the line is separated by tab.
 
