@@ -598,8 +598,7 @@ SAIGE-GENE can take in VCF, BCF, [BGEN](http://www.well.ox.ac.uk/~gav/bgen_forma
 
 2. Sample file <br/>
 This file contains one column for sample IDs corresponding to the sample order in the dosage file. **No header is included.** 
-The option was originally for BGEN file that does not contain sample information. 
-
+ 
 ```
 less -S sampleIDindosage.txt
 ```
