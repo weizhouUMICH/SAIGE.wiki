@@ -623,6 +623,11 @@ The rest of the line is for variant ids included in this gene/set. For vcf/sav, 
 less -S ./input/groupFile_geneBasedtest.txt
 ```
 
+6. sparse Sigma file
+```
+sparseGRM_relatednessCutoff_0.125_1000_randomMarkersUsed.sparseSigma.mtx
+```
+
 ##### Output files
 1. A file with region- or gene-based association test results
 ```
