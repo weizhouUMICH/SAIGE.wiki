@@ -59,7 +59,7 @@ devtools::install_github("weizhouUMICH/SAIGE")
 ```
 3. Installing from the source code. 
 ```
-src_branch=master
+src_branch=SAIGE_GENE_casecontrol_imbalace
 repo_src_url=https://github.com/weizhouUMICH/SAIGE
 git clone --depth 1 -b $src_branch $repo_src_url
 
