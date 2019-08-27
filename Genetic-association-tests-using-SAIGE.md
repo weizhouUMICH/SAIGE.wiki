@@ -25,6 +25,8 @@
 
 ## Overview
 
+SAIGE version >= 0.35.8.5 accounts for case-control imbalance in region/gene-based tests. 
+
 SAIGE version > 0.35.6 supports single-variant association tests, gene-based tests (SKAT-O, SKAT, BURDEN), as well as conditional analysis based on summary statistics for both single variant and gene-based tests. 
 
 This tutorial will walk you through
@@ -59,7 +61,7 @@ devtools::install_github("weizhouUMICH/SAIGE")
 ```
 3. Installing from the source code. 
 ```
-src_branch=SAIGE_GENE_casecontrol_imbalace
+src_branch=master
 repo_src_url=https://github.com/weizhouUMICH/SAIGE
 git clone --depth 1 -b $src_branch $repo_src_url
 
@@ -69,7 +71,7 @@ R CMD INSTALL SAIGE
 4. Using a docker image (Thanks to Juha Karjalainen for sharing the Dockerfile). The docker image can be pulled
 
 ```
-docker pull wzhou88/saige:0.35.8.7
+docker pull wzhou88/saige:0.35.8.8
 ```
 [Dockerfile for creating a docker image for SAIGE](https://github.com/weizhouUMICH/Docker/tree/master/SAIGE)
 
