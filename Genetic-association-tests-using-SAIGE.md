@@ -43,9 +43,8 @@ Workflow of these tests are almost the same. They use the same step 1 and step 2
 
 SAIGE can be installed in 4 ways. The first 3 ways require installing dependencies first. 
 
-* R-3.5.1, gcc >= 5.5.0, cmake 3.8.1
-* R packages: Rcpp, RcppArmadillo, RcppParallel, data.table, SPAtest, RcppEigen, Matrix, methods, optparse
-
+* R-3.6.1, gcc >= 5.4.0, cmake 3.14.1
+* R packages: "R.utils", "Rcpp", "RcppParallel", "RcppArmadillo", "data.table", "RcppEigen", "Matrix", "methods", "BH", "optparse", "SPAtest", "SKAT","MetaSKAT"
 * /extdata/install_packages.R can be used to install the R packages
 
 
@@ -71,7 +70,7 @@ R CMD INSTALL SAIGE
 4. Using a docker image (Thanks to Juha Karjalainen for sharing the Dockerfile). The docker image can be pulled
 
 ```
-docker pull wzhou88/saige:0.35.8.8
+docker pull wzhou88/saige:0.36.1
 ```
 [Dockerfile for creating a docker image for SAIGE](https://github.com/weizhouUMICH/Docker/tree/master/SAIGE)
 
