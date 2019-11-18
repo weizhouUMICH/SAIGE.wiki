@@ -81,6 +81,44 @@ step2_SPAtests.R --help
 createSparseGRM.R --help
 ```
 
+5. Using a conda environment (Thanks to [Wallace(Minxian) Wang](https://github.com/weizhouUMICH/SAIGE/issues/118))
+
+a) create a conda environment using 
+ ([conda environment file](https://github.com/weizhouUMICH/SAIGE/blob/master/conda_env/environment-RSAIGE.yml)) 
+
+```
+conda env create -f environment-RSAIGE.yml
+conda activate RSAIGE
+export LDFLAGS='-L/your_conda_folder/.conda/envs/RSAIGE/lib'
+export CPPFLAGS='-I/your_conda_folder/.conda/envs/RSAIGE/include'
+```
+
+Note: [Here](https://github.com/weizhouUMICH/SAIGE/blob/master/conda_env/createCondaEnvSAIGE_steps.txt) are the steps to create the conda environment file 
+
+
+b) Using method 3
+Open R and install package MetaSKAT
+
+```
+install.packages('MetaSKAT')
+```
+
+exit R and run command
+```
+src_branch=master
+repo_src_url=https://github.com/weizhouUMICH/SAIGE
+git clone --depth 1 -b $src_branch $repo_src_url
+R CMD INSTALL SAIGE
+
+```
+
+c) Or using method 2
+Open R and run (choose 3 no update any packages): 
+```
+devtools::install_github("weizhouUMICH/SAIGE")
+```
+
+
 * Previous versions of SAIGE installation files are here https://www.dropbox.com/sh/zmlu1llpxd66pjl/AADFqdssvOBjbWZch6Q9zYNaa?dl=0
 
 
