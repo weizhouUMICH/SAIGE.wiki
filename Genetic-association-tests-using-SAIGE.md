@@ -627,6 +627,36 @@ Rscript step2_SPAtests.R \
         --IsOutputAFinCaseCtrl=TRUE     \
         --IsSingleVarinGroupTest=TRUE   \
 	--condition=chr1:32302_A/C 
+
+
+##Specify customized weights for markers in the gene- or region-based tests
+* weightsIncludeinGroupFile logical. Whether to specify customized weight for makers in gene- or region-based tests. If TRUE, weights are included in the group file. For vcf/sav, the genetic marker ids and weights are in the format chr:pos_ref/alt;weight. For bgen, the genetic marker ids should match the ids in the bgen filE, e.g. SNPID;weight. Each element in the line is seperated by tab. By default, FALSE
+* weights_for_G2_cond vector of float. weights for conditioning markers for gene- or region-based tests. The length equals to the number of conditioning markers, delimited by comma.
+
+Rscript step2_SPAtests.R \
+        --vcfFile=./input/seedNumLow_126001_seedNumHigh_127000_nfam_1000_nindep_0.sav \
+        --vcfFileIndex=./input/seedNumLow_126001_seedNumHigh_127000_nfam_1000_nindep_0.sav.s1r \
+        --vcfField=DS \
+        --chrom=chr1 \
+        --minMAF=0 \
+        --minMAC=0.5 \
+        --maxMAFforGroupTest=0.01       \
+        --sampleFile=./input/samplelist.txt \
+        --GMMATmodelFile=./output/example_binary.rda \
+        --varianceRatioFile=./output/example_binary_cate_v2.varianceRatio.txt \
+        --SAIGEOutputFile=./output/example_binary.SAIGE.gene_conditional_withspecifiedWeights.txt \
+        --numLinesOutput=1 \
+        --groupFile=./input/groupFile_geneBasedtest_withWeights.txt    \
+        --sparseSigmaFile=./output/example_binary_cate_v2.varianceRatio.txt_relatednessCutoff_0.125.sparseSigma.mtx       \
+        --IsOutputAFinCaseCtrl=TRUE     \
+        --IsSingleVarinGroupTest=TRUE   \
+        --IsOutputPvalueNAinGroupTestforBinary=TRUE     \
+        --IsAccountforCasecontrolImbalanceinGroupTest=TRUE      \
+        --weightsIncludeinGroupFile=TRUE        \
+        --weights_for_G2_cond=3,1       \
+        --condition=chr1:32302_A/C,chr1:32304_A/C
+
+
 ```
 
 ##### Input files
@@ -693,6 +723,10 @@ Pvalue_Burden: p-value of Burden test
 Pvalue_SKAT: p-value of SKAT test
 Pvalue_Burden_cond: conditional p-value of Burden test (if --condition= is specified)
 Pvalue_SKAT_cond: conditional p-value of SKAT test (if --condition= is specified)
+Pvalue_SKAT.NA: p-values of SKAT test without accounting for unbalanced case-control ratios for binary traits
+Pvalue.NA: p-values of SKAT-O test without accounting for unbalanced case-control ratios for binary traits
+Pvalue_Burden.NA: p-values of Burden test without accounting for unbalanced case-control ratios for binary traits
+
 ```
 
 2. A file with single-variant association test results for genetic variants included in the gene-based tests (if --IsSingleVarinGroupTest=TRUE)
