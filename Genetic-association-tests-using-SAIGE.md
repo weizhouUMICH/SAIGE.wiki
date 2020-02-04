@@ -89,8 +89,9 @@ a) create a conda environment using
 ```
 conda env create -f environment-RSAIGE.yml
 conda activate RSAIGE
-export LDFLAGS='-L/your_conda_folder/.conda/envs/RSAIGE/lib'
-export CPPFLAGS='-I/your_conda_folder/.conda/envs/RSAIGE/include'
+FLAGPATH=`which python | sed 's|/bin/python$||'`
+export LDFLAGS="-L${FLAGPATH}/lib"
+export CPPFLAGS="-I${FLAGPATH}/include"
 ```
 
 Note: [Here](https://github.com/weizhouUMICH/SAIGE/blob/master/conda_env/createCondaEnvSAIGE_steps.txt) are the steps to create the conda environment file 
