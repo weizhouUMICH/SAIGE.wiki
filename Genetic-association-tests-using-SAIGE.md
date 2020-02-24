@@ -43,7 +43,7 @@ Workflow of these tests are almost the same. They use the same step 1 and step 2
 
 SAIGE can be installed in 4 ways. The first 3 ways require installing dependencies first. 
 
-* R-3.6.1, gcc >= 5.4.0, cmake 3.14.1, [cgen](https://cget.readthedocs.io/en/latest/src/intro.html#installing-cget)
+* R-3.6.1, gcc >= 5.4.0, cmake 3.14.1, [cget](https://cget.readthedocs.io/en/latest/src/intro.html#installing-cget)
 * R packages: "R.utils", "Rcpp", "RcppParallel", "RcppArmadillo", "data.table", "RcppEigen", "Matrix", "methods", "BH", "optparse", "SPAtest", "SKAT","MetaSKAT"
 * /extdata/install_packages.R can be used to install the R packages
 
