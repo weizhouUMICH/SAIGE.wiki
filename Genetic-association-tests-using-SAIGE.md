@@ -1,4 +1,5 @@
 - [Overview](#overview)
+- [Frequently asked questions](#Frequently-asked-questions)
 - [Installing SAIGE](#installing-saige)
 - [Flowchart](#flowchart)
   * [SAIGE](#saige)
@@ -39,6 +40,40 @@ This tutorial will walk you through
 
 Workflow of these tests are almost the same. They use the same step 1 and step 2 functions of SAIGE. We are going to use the example data in the extdata folder in the github page. 
 
+## Frequently asked questions
+1. Which version of SAIGE/SAIGE-GENE should I use?
+* We are continuously adding more options to meet the needs of data analysis by users and fixing bugs, so we recommend always trying the newest version in the master branch. The docker hub will be always updated when there is new version.  
+
+2. What is the easiest way to install SAIGE/SAIGE-GENE?
+* The easiest way to use SAIGE/SAIGE-GENE is using the docker image (approach 4). If docker cannot be used in your machine, please try the installation using a conda env (approach 5) 
+https://github.com/weizhouUMICH/SAIGE/wiki/Genetic-association-tests-using-SAIGE/_edit#installing-saige
+
+3. Can SAIGE/SAIGE-GENE handle samples from different ancestry? 
+* We haven't throughly tested the performance of SAIGE on multi-ethnic samples. SAIGE uses a random effect to account for sample relatedness/population sub-stratification through the genetic relationship matrix. For multi-ancestry samples (such as 1000 genome) you would need to include PCs to adjust for population stratification. 
+Using both (mixed effect model + PC as covariates) would be the best approach. 
+
+4. For Step 1, how many markers need to be included in the plink file?
+* To fit the null logistic mixed model using fitNULLGLMM (step 1), ideally the number of independent markers for constructing GRM is larger than the sample size. In our previous GWAS for the UK Biobank, we used 93k markers that were pruned by UKB for kinship estimation while the sample size is ~400k (white British samples). The results look fine. We then compared the P-values from the previous analysis with 93k markers for GRM and with 340k markers for GRM for four phenotypes with different prevalences as shown in the Supplementary Figure 17 in the SAIGE paper
+https://www.ncbi.nlm.nih.gov/pubmed/30104761. We see for phenotypes such as CAD, the inflation of p-values was further corrected when 340k markers were used for GRM.
+
+* The option minMAFforGRM (default, 0.01) is used for set the minimum MAF for markers used in the plink file to estimate the GRM for step 1. Only markers with MAF >= minMAFforGRM will be used to estimate the GRM. 
+
+* For gene-based tests, the same plink file should be used for both Step 0 and Step 1. This means, Step 0 creates a sparse version of the "full" GRM that is used in Step 1. The problem is that for gene-based tests, variance ratios are estimated for rare variants and common variants and for each MAC category that is specified, 30 markers will be randomly selected first and increase by 10 until the variance ratio estimation is stable. Therefore, rare variants need to be included in the plink file, although they are not used for GRM, because only markers with MAF >= minMAFforGRM will be used for GRM and the default value is 0.01. In the example of the gene-based tests for UK Biobank, you may include all rare variants with MAF < 1% and those 93k markers in the plink file for Step 0 and Step 1.
+
+5. Does LOCO=TRUE work?
+* Version 0.36.5 or later works for LOCO=TRUE 
+
+6. Does SAIGE/SAIGE-GENE requires that samples in Step 1 have non-missing dosages in Step 2? 
+* Yes. Current version of SAIGE/SAIGE-GENE requires that all samples used in Step 1 have to be in the bgen/vcf file used in Step 2. 
+
+7. For Step 2, how does SAIGE/SAIGE-GENE handle missing dosages/genotypes?
+* To drop samples with missing genotypes/dosages, --IsDropMissingDosages=TRUE, if FALSE, missing genotypes/dosages will be mean imputed. 
+
+ 
+8. For Step 2, what options can be used to filter out variants based on the MAF and imputation scores?
+* minMAF and minMAC (default 0.5) can be used to filter variants based on the MAF. The higher threshold between minMAC and minMAF will be used.
+* minInfo can be used to filter variants based on the imputation score.
+
 ## Installing SAIGE
 
 SAIGE can be installed in 4 ways. The first 3 ways require installing dependencies first. 
@@ -70,7 +105,7 @@ R CMD INSTALL SAIGE
 4. Using a docker image (Thanks to Juha Karjalainen for sharing the Dockerfile). The docker image can be pulled
 
 ```
-docker pull wzhou88/saige:0.36.2
+docker pull wzhou88/saige:0.36.6
 ```
 [Dockerfile for creating a docker image for SAIGE](https://github.com/weizhouUMICH/Docker/tree/master/SAIGE)
 
