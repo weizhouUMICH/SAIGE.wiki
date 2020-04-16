@@ -73,6 +73,7 @@ https://www.ncbi.nlm.nih.gov/pubmed/30104761. We see for phenotypes such as CAD,
 8. For Step 2, what options can be used to filter out variants based on the MAF and imputation scores?
 * minMAF and minMAC (default 0.5) can be used to filter variants based on the MAF. The higher threshold between minMAC and minMAF will be used.
 * minInfo can be used to filter variants based on the imputation score.
+** Please note that the saddlepoint approximation used in SAIGE for single-variant association tests does not work for variants with MAC <= 3 (usually gives extremely significant P-values). For those extremely rare variants, please use SAIGE-GENE to tests them. **
 
 ## Installing SAIGE
 
