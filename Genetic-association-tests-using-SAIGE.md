@@ -69,11 +69,15 @@ https://www.ncbi.nlm.nih.gov/pubmed/30104761. We see for phenotypes such as CAD,
 7. For Step 2, how does SAIGE/SAIGE-GENE handle missing dosages/genotypes?
 * To drop samples with missing genotypes/dosages, --IsDropMissingDosages=TRUE, if FALSE, missing genotypes/dosages will be mean imputed. 
 
- 
 8. For Step 2, what options can be used to filter out variants based on the MAF and imputation scores?
 * minMAF and minMAC (default 0.5) can be used to filter variants based on the MAF. The higher threshold between minMAC and minMAF will be used.
 * minInfo can be used to filter variants based on the imputation score.
 ** Please note that the saddlepoint approximation used in SAIGE for single-variant association tests does not work for variants with MAC <= 3 (usually gives extremely significant P-values). For those extremely rare variants, please use SAIGE-GENE to tests them. **
+
+9. How does SAIGE/SAIGE-GENE handle multi-allelic variants in VCF files? 
+
+SAIGE/SAIGE-GENE uses the savvy library to handle VCF files. For the multi-allelic variants, genotypes/dosages for all alt alleles in one line in VCF files is not supported. The best solution is to split the variants by alleles.  
+
 
 ## Installing SAIGE
 
