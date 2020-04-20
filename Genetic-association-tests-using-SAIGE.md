@@ -223,7 +223,7 @@ Rscript step1_fitNULLGLMM.R     \
         --nThreads=4 \
         --LOCO=FALSE
 
-#For quantitative traits, if not normally distributed, inverse normalization needs to be specified to be TRUE --invNormalize=TRUE
+#For Quantitative traits, if not normally distributed, inverse normalization needs to be specified to be TRUE --invNormalize=TRUE
 Rscript step1_fitNULLGLMM.R     \
         --plinkFile=./input/nfam_100_nindep_0_step1_includeMoreRareVariants_poly \
         --phenoFile=./input/pheno_1000samples.txt_withdosages_withBothTraitTypes.txt \
@@ -246,7 +246,7 @@ SAIGE takes the PLINK binary file for the genotypes and assumes the file prefix 
 ./input/nfam_100_nindep_0_step1_includeMoreRareVariants_poly.fam
 ```
 
-2. Phenotype file (contains non-genetic covariates if any)
+2. Phenotype file (contains non-genetic covariates if any, such as gender and age)
 The file can be either space or tab-delimited with a header. It is required that the file contains one column for sample IDs and one column for the phenotype. It may contain columns for non-genetic covariates.
 
 Note: Current version of SAIGE does not support categorical covariates that have more than two categories
@@ -287,14 +287,14 @@ less -S ./output/example_quantitative_30markers.SAIGE.results.txt
 less -S ./output/example_quantitative.varianceRatio.txt
 ```
 
-#### Step 2: performing the single-variant association tests
+#### Step 2: performing single-variant association tests
 * For **binary traits**, saddle point approximation is used to account for case-control imbalance. 
-* Four different file formats for dosages/genotypes of genetic variants to be tested can be used: VCF, [BGEN](https://bitbucket.org/gavinband/bgen/overview), [SAV](https://github.com/statgen/savvy), plain text
-* Conditional analysis based summary stats can be performed (--condition) can be performed in step 2 with dosage/genotype input file formats VCF, BGEN and SAV. 
-* To test a subset of markers, 
+* File formats for dosages/genotypes of genetic variants to be tested can be used: VCF, [BGEN](https://bitbucket.org/gavinband/bgen/overview), [SAV](https://github.com/statgen/savvy)
+* Conditional analysis based summary stats can be performed (--condition) can be performed in Step 2 with dosage/genotype input file formats VCF, BGEN and SAV. 
+* To query and test a subset of markers 
 * * both variant IDs and range of chromosome positions can be specified for BGEN input (--idstoExcludeFile, --idstoIncludeFile, --rangestoExcludeFile, --rangestoIncludeFile)
 * * range chromosome positions can be specified for VCF/SAV input (--chrom, --start, --end). 
-* For VCF/SAV input, --chrom must be specified and the string needs to be exactly the same as in the VCF/SAV, such as "01" or "chr1".  
+* For VCF/SAV input, --chrom MUST be specified and the string needs to be exactly the same as in the VCF/SAV, such as "01" or "chr1".  
 * For VCF/SAV input, --vcfField=DS to test dosages and  --vcfField=GT to test genotypes
 * To drop samples with missing genotypes/dosages, --IsDropMissingDosages=TRUE, if FALSE, missing genotypes/dosages will be mean imputed. **NOTE: this option has not been extensively tested yet. **
 
@@ -304,8 +304,12 @@ less -S ./output/example_quantitative.varianceRatio.txt
 Rscript step2_SPAtests.R --help
 ```
 ```
-#perform the single-variant association tests
-#for binary traits, --IsOutputAFinCaseCtrl=TRUE can be specified to output allele frequencies in cases and controls
+#Perform single-variant association tests
+#for binary traits, 
+* --IsOutputAFinCaseCtrl=TRUE can be specified to output allele frequencies in cases and controls
+* --IsOutputNinCaseCtrl=TRUE can be specified to output sample sizes of cases and controls for each marker
+* --IsOutputHetHomCountsinCaseCtrl can be specified to output heterozygous and homozygous counts in cases and controls
+
 Rscript step2_SPAtests.R	\
         --vcfFile=./input/genotype_10markers.missingness.vcf.gz \
         --vcfFileIndex=./input/genotype_10markers.missingness.vcf.gz.tbi \
@@ -339,7 +343,8 @@ Rscript step2_SPAtests.R        \
 
 
 #conditional analysis
-## --condition = Genetic marker ids (chr:pos_ref/alt for vcf/sav or marker id for bgen) seperated by comma. e.g.chr3:101651171_C/T,chr3:101651186_G/A, Note that currently conditional analysis is only for vcf/sav and bgen input.
+## --condition = Genetic marker ids (**chr:pos_ref/alt for vcf/sav or marker id for bgen**) separated by comma. e.g.chr3:101651171_C/T,chr3:101651186_G/A
+
 Rscript step2_SPAtests.R        \
         --vcfFile=./input/genotype_10markers.missingness.vcf.gz \
         --vcfFileIndex=./input/genotype_10markers.missingness.vcf.gz.tbi \
@@ -383,7 +388,7 @@ Rscript step2_SPAtests.R \
         --numLinesOutput=2 \
         --IsOutputAFinCaseCtrl=TRUE
 
-#VCF containing genotypes
+#VCF containing genotypes (--vcfField=GT)
 Rscript step2_SPAtests.R \
         --vcfFile=./input/genotype_10markers.vcf.gz \
         --vcfFileIndex=./input/genotype_10markers.vcf.gz.tbi \
@@ -398,7 +403,7 @@ Rscript step2_SPAtests.R \
         --numLinesOutput=2 \
         --IsOutputAFinCaseCtrl=TRUE
 
-#VCF containing dosages
+#VCF containing dosages (--vcfField=DS)
 Rscript step2_SPAtests.R \
         --vcfFile=./input/dosage_10markers.vcf.gz \
         --vcfFileIndex=./input/dosage_10markers.vcf.gz.tbi \
@@ -481,8 +486,7 @@ A file with association test results
 less -S ./output/example.SAIGE.vcf.dosage.txt
 ```
 NOTE:
-* If the input format of dosages is plain text. The first several columns for header are provided by the user.
-* For plain text input for dosage/genotypes, association results are for the allele whose dosages/genotypes are provides. For VCF, BCF, SAV, or BGEN input,  association results are for Allele2. 
+* Association results are with regard to Allele2. 
 * For binary traits, the header of the output file: 
 ``` CHR POS SNPID Allele1 Allele2 AC_Allele2 AF_Allele2 imputationInfo N BETA SE Tstat p.value p.value.NA Is.SPA.converge varT varTstar AF.Cases AF.Controls ```
 * For quantitative traits, the header of the output file: 
@@ -543,7 +547,6 @@ The sparse GRM file can be opened using the *readMM* function in the R library *
 ```
 sparseGRM_relatednessCutoff_0.125_1000_randomMarkersUsed.sparseGRM.mtx.sampleIDs.txt
 ```
-
 
 #### Step 1: fitting the null logistic/linear mixed model 
 * IsSparseKin=TRUE must be specified for SAIGE-GENE
@@ -622,8 +625,9 @@ NOTE: the file contains the sparse Sigma matrix, which is ** NOT ** the sparse G
 * The command line is the same as the step 2 for single-variant assoc tests, except that a group file is specified (--groupFile)
 * Each line is for one gene/set of variants. The first element is for gene/set name. 
 * The rest of the line is for variant ids included in this gene/set. For vcf/sav, the genetic marker ids are in the format chr:pos_ref/alt. For bgen, the genetic marker ids should match the ids in the bgen file. Each element in the line is separated by tab.
-* IsSingleVarinGroupTest=TRUE is to perform single-variant assoc tests as well for markers included in the gene-based tests
-* Same as the single-variant assoc tests, conditional analysis based summary stats can be performed (--condition) can be performed in step 2 with dosage/genotype input file formats VCF, BGEN and SAV.
+* IsSingleVarinGroupTest=TRUE is to perform single-variant association tests as well for markers included in the gene-based tests
+* --IsOutputBETASEinBurdenTest is to output effect sizes for burden tests (this option is still under development)
+* Same as the single-variant association tests, conditional analysis based summary stats can be performed (--condition) can be performed in step 2 with dosage/genotype input file formats VCF, BGEN and SAV.
 ```
 Rscript step2_SPAtests.R \
         --vcfFile=./input/genotype_10markers.vcf.gz \
@@ -698,7 +702,7 @@ Rscript step2_SPAtests.R \
 * same as [step 1 input by SAIGE for single-variant association tests](https://github.com/weizhouUMICH/SAIGE/wiki/Genetic-association-tests-using-SAIGE#input-files-1)
 
 1. Dosage file <br/>
-SAIGE-GENE can take in VCF, BCF, [BGEN](http://www.well.ox.ac.uk/~gav/bgen_format/bgen_format_v1.2.html), and [SAV](https://github.com/statgen/savvy). The plain text dosage/genotype input does not work. 
+SAIGE-GENE can take in VCF, BCF, [BGEN](http://www.well.ox.ac.uk/~gav/bgen_format/bgen_format_v1.2.html), and [SAV](https://github.com/statgen/savvy). 
 
 2. Sample file <br/>
 This file contains one column for sample IDs corresponding to the sample order in the dosage file. **No header is included.** 
