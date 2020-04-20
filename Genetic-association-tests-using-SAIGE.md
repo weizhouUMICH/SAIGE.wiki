@@ -431,13 +431,7 @@ Rscript step2_SPAtests.R        \
 
 ##### Input files
 1. Dosage file
-SAIGE can take in several different formats for dosages: plain text (gzipped file is supported), VCF, BCF, [BGEN](http://www.well.ox.ac.uk/~gav/bgen_format/bgen_format_v1.2.html), and [SAV](https://github.com/statgen/savvy).\
-The example dosage files contain 10 markers for 1,000 samples
-
-* plain text file 
-```
-less -S dosage_10markers.txt
-```
+SAIGE supports different formats for dosages: VCF, BCF, [BGEN](http://www.well.ox.ac.uk/~gav/bgen_format/bgen_format_v1.2.html) and [SAV](https://github.com/statgen/savvy).\
 
 * BGEN
 ```
