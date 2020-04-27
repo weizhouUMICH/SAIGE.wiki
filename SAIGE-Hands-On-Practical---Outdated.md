@@ -1,4 +1,7 @@
 
+##Please check https://github.com/weizhouUMICH/SAIGE/wiki/Genetic-association-tests-using-SAIGE for examples
+
+
 ## Get Ready 
 
 ### Login to one of the four vultr servers
