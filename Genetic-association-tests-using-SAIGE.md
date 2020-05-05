@@ -12,6 +12,7 @@
     + [Step 2: performing the single-variant association tests](#step-2--performing-the-single-variant-association-tests)
       - [Input files](#input-files-1)
       - [Output file](#output-file)
+    + [An example with a positive signal](#exmaple-with-a-positive-signal)
   * [Region- or gene-based association tests (SAIGE-GENE)](#region--or-gene-based-association-tests--saige-gene-)
     + [Step 0: creating a sparse GRM](#step-0--creating-a-sparse-grm)
       - [Input file](#input-file)
@@ -513,6 +514,36 @@ varTstar: variance of score statistic without sample relatedness incorporated
 AF.Cases: allele frequency of allele 2 in cases (only for binary traits and if --IsOutputAFinCaseCtrl=TRUE)
 AF.Controls: allele frequency of allele 2 in controls (only for binary traits and if --IsOutputAFinCaseCtrl=TRUE)
 Tstat_cond, p.value_cond, varT_cond, BETA_cond, SE_cond: summary stats for conditional analysis
+```
+
+#### An example with a positive signal
+* p.value in Step 2 for the marker is ~4.16 x 10^-7
+```
+Rscript step1_fitNULLGLMM.R     \
+        --plinkFile=./input/nfam_100_nindep_0_step1_includeMoreRareVariants_poly \
+        --phenoFile=./input/Prev_0.1_nfam_1000.pheno_positive_pheno.txt \
+        --phenoCol=y \
+        --covarColList=x1,x2 \
+        --sampleIDColinphenoFile=IID \
+        --traitType=binary        \
+        --outputPrefix=./output/example_binary_positive_signal \
+        --nThreads=4    \
+        --LOCO=FALSE    \
+        --minMAFforGRM=0.01
+
+Rscript step2_SPAtests.R        \
+        --vcfFile=./input/nfam_1000_MAF0.2_nMarker1_nseed200.vcf.gz \
+        --vcfFileIndex=./input/nfam_1000_MAF0.2_nMarker1_nseed200.vcf.gz.tbi \
+        --vcfField=GT \
+        --chrom=1 \
+        --minMAF=0.0001 \
+        --minMAC=1 \
+        --sampleFile=./input/sampleIDindosage.txt \
+        --GMMATmodelFile=./output/example_binary_positive_signal.rda \
+        --varianceRatioFile=./output/example_binary_positive_signal.varianceRatio.txt \
+        --SAIGEOutputFile=./output/example_binary_positive_signal.assoc.step2.txt \
+        --numLinesOutput=2 \
+        --IsOutputAFinCaseCtrl=TRUE     \
 ```
 
 ### Region- or gene-based association tests (SAIGE-GENE)
