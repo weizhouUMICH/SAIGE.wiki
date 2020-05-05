@@ -26,9 +26,7 @@
 
 ## Overview
 
-SAIGE version >= 0.35.8.5 accounts for case-control imbalance in region/gene-based tests. 
-
-SAIGE version > 0.35.6 supports single-variant association tests, gene-based tests (SKAT-O, SKAT, BURDEN), as well as conditional analysis based on summary statistics for both single variant and gene-based tests. 
+The most current version of SAIGE is version 0.38
 
 This tutorial will walk you through
 
@@ -147,7 +145,7 @@ Thanks to Juha Karjalainen for sharing the Dockerfile.
 The docker image can be pulled
 
 ```
-docker pull wzhou88/saige:0.36.6
+docker pull wzhou88/saige:0.38
 ```
 
 [Dockerfile for creating your own docker image for SAIGE](https://github.com/weizhouUMICH/Docker/tree/master/SAIGE)
@@ -220,7 +218,9 @@ Rscript step1_fitNULLGLMM.R     \
         --traitType=binary        \
         --outputPrefix=./output/example_binary \
         --nThreads=4 \
-        --LOCO=FALSE
+        --LOCO=FALSE \
+        --IsOverwriteVarianceRatioFile ## v0.38. Whether to overwrite the variance ratio file if the file already exists
+
 
 #For Quantitative traits, if not normally distributed, inverse normalization needs to be specified to be TRUE --invNormalize=TRUE
 Rscript step1_fitNULLGLMM.R     \
@@ -296,6 +296,8 @@ less -S ./output/example_quantitative.varianceRatio.txt
 * For VCF/SAV input, --chrom MUST be specified and the string needs to be exactly the same as in the VCF/SAV, such as "01" or "chr1".  
 * For VCF/SAV input, --vcfField=DS to test dosages and  --vcfField=GT to test genotypes
 * To drop samples with missing genotypes/dosages, --IsDropMissingDosages=TRUE, if FALSE, missing genotypes/dosages will be mean imputed. **NOTE: this option has not been extensively tested yet. **
+* sampleFile is used specify a file with sample IDs for bgen file. Please **DO NOT** include a header in the file. 
+SAIGE versions >= 0.38 do not need sampleFile if VCF files are used 
 
 
 ```
