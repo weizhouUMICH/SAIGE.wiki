@@ -538,7 +538,6 @@ Rscript step2_SPAtests.R        \
         --chrom=1 \
         --minMAF=0.0001 \
         --minMAC=1 \
-        --sampleFile=./input/sampleIDindosage.txt \
         --GMMATmodelFile=./output/example_binary_positive_signal.rda \
         --varianceRatioFile=./output/example_binary_positive_signal.varianceRatio.txt \
         --SAIGEOutputFile=./output/example_binary_positive_signal.assoc.step2.txt \
