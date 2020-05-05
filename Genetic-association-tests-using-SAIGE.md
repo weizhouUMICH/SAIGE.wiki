@@ -12,7 +12,7 @@
     + [Step 2: performing the single-variant association tests](#step-2--performing-the-single-variant-association-tests)
       - [Input files](#input-files-1)
       - [Output file](#output-file)
-    + [An example with a positive signal](#exmaple-with-a-positive-signal)
+    + [An example with a signal](#exmaple-with-a-signal)
   * [Region- or gene-based association tests (SAIGE-GENE)](#region--or-gene-based-association-tests--saige-gene-)
     + [Step 0: creating a sparse GRM](#step-0--creating-a-sparse-grm)
       - [Input file](#input-file)
@@ -516,7 +516,7 @@ AF.Controls: allele frequency of allele 2 in controls (only for binary traits an
 Tstat_cond, p.value_cond, varT_cond, BETA_cond, SE_cond: summary stats for conditional analysis
 ```
 
-#### An example with a positive signal
+#### An example with a signal
 * p.value in Step 2 for the marker is ~4.16 x 10^-7
 ```
 Rscript step1_fitNULLGLMM.R     \
