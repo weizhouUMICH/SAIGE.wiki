@@ -77,6 +77,9 @@ https://www.ncbi.nlm.nih.gov/pubmed/30104761. We see for phenotypes such as CAD,
 
 SAIGE/SAIGE-GENE uses the savvy library to handle VCF files. For the multi-allelic variants, genotypes/dosages for all alt alleles in one line in VCF files is not supported. The best solution is to split the variants by alleles.  
 
+10. How to extract the "heritability" estimated by SAIGE/SAIGE-GENE? 
+
+Tau is a vector with 2 elements. The first element is for the variance component parameter for the error term and the second one is for the GRM (genetic relationship matrix). Tau can be extracted from the null model of SAIGE results by R `load("model.rda"); tau = modglmm$theta` For quantitative traits from the linear mixed model,  h`2 = tau[2]/(tau[1]+tau[2])` For binary traits from the logistic mixed model (tau[1] is always 1), `h2_liability = tau[2]/(tau[2]+pi^2/3)` . But note that the heritability is the point estimate for proportion of variance of the phenotype explained by the GRM, which is not equal to the heritability explained using LDSC. Also, we have noticed that the h2 estimate for binary traits by SAIGE is underestimated and the penalized quasi-likelihood used in SAIGE is known to be biased for heritability estimation but it works well for adjusting for sample-relatedness.
 
 
 ### List of dependencies: 
@@ -656,6 +659,7 @@ NOTE: the file contains the sparse Sigma matrix, which is ** NOT ** the sparse G
 * The command line is the same as the step 2 for single-variant assoc tests, except that a group file is specified (--groupFile)
 * Each line is for one gene/set of variants. The first element is for gene/set name. 
 * The rest of the line is for variant ids included in this gene/set. For vcf/sav, the genetic marker ids are in the format chr:pos_ref/alt. For bgen, the genetic marker ids should match the ids in the bgen file. Each element in the line is separated by tab.
+**The marker ids in the group file for vcf/sav need to be sorted by chr and pos.**
 * IsSingleVarinGroupTest=TRUE is to perform single-variant association tests as well for markers included in the gene-based tests
 * --IsOutputBETASEinBurdenTest is to output effect sizes for burden tests (this option is still under development)
 * Same as the single-variant association tests, conditional analysis based summary stats can be performed (--condition) can be performed in step 2 with dosage/genotype input file formats VCF, BGEN and SAV.
