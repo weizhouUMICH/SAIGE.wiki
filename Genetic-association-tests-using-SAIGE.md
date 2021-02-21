@@ -114,7 +114,7 @@ Please make sure to set up the LDFLAGS and CPPFLAGS using export (the last two c
 3. Open R, run following script to install the MetaSKAT R library.
    
      ```
-       install.packages('MetaSKAT')
+       devtools::install_github("leeshawn/MetaSKAT")
      ```
 
 4. Install SAIGE from the source code. 
