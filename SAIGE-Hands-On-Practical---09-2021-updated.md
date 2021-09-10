@@ -1,5 +1,5 @@
 In this tutorial, we will perform single-variant association tests using SAIGE, which accounts for sample relatedness, unbalanced case-control ratios in binary phenotypes, and is scalable for large data sizes. <br/>
-We will use **Rstudio terminal to run Linux commands** first and then use **Rstudio console to run R scripts** to generate the QQ plots. 
+We will use **terminal to run Linux commands** first and then use **Rstudio console to run R scripts** to generate the QQ plots. 
 
 
 Table of Contents
@@ -21,25 +21,15 @@ Table of Contents
       * [Useful options specifically for binary phenotypes](#useful-options-specifically-for-binary-phenotypes)
 
 # Get Ready
-1. Go to https://workshop.colorado.edu/rstudio and login with your username and password (**SKIP if you are already on the Rstudio from Part 1**)
-2. Click the terminal tab </br>
 
-![](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/terminal_Rstudio2.png)
+## Install the SAIGE R package
+* Please always refer to this github page for the up-to-date installation##
+
+https://github.com/weizhouUMICH/SAIGE#how-to-install-and-run-saige-and-saige-gene
 
 
-3. Copy the example data folder to your home directory and go to the folder extdata
-```
-cd
-cp -r /home/weiz/extdata ./
-cd extdata
-```
-4. Run the following command to call the singularity container of SAIGE/SAIGE-GENE.
-```
-singularity run /usr/local/lib/singularity/saige.sif
-```
-![](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/Singularity.png)
-
-After this session is done, type *exit* to quit the singularity
+## Example data folder
+https://github.com/weizhouUMICH/SAIGE/tree/master/extdata
 
 # Running SAIGE for single variant association tests
 ## SAIGE has two steps
