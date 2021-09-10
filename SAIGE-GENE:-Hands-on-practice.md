@@ -5,7 +5,7 @@ We will use **Rstudio terminal to run Linux commands**
 Table of Contents
 =================
 
-* [Get Ready](#get-ready) (**Skip this if you've already done Part 2, please switch to the Rstudio terminal**)
+* [Get Ready](#get-ready)
 * [Running SAIGE-GENE for set-based association tests](#running-saige-gene-for-set-based-association-tests)
    * [Step 0: creating a sparse GRM](#step-0-creating-a-sparse-grm)
       * [Input file](#input-file)
@@ -23,31 +23,16 @@ Table of Contents
       * [Step 2](#step-2)
 
 **Skip Get Ready if you've already done Part 2, please switch to the Rstudio terminal**
-# Get Ready 
-1. Go to https://workshop.colorado.edu/rstudio and login with your username and password (**SKIP if you are already on the Rstudio from Part 1**)
-2. Click the terminal tab </br>
+# Get Ready
+ 
+## Install the SAIGE R package
+* Please always refer to this github page for the up-to-date installation##
 
-![](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/terminal_Rstudio2.png)
-
-
-3. Copy the example data folder to your home directory and go to the folder extdata **Skip this if you've already done Part 2**
-```
-cd
-cp -r /home/weiz/extdata ./
-cd extdata
-```
-4. Run the following command to call the singularity container of SAIGE/SAIGE-GENE. **Skip this if you've already done Part 2**
-```
-singularity run /usr/local/lib/singularity/saige.sif
-```
-![](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/Singularity.png)
-
-After this session is done, type *exit* to quit the singularity
-
-**Skip above if you've already done Part 2, please switch to the Rstudio terminal**
+https://github.com/weizhouUMICH/SAIGE#how-to-install-and-run-saige-and-saige-gene
 
 
-
+## Example data folder
+https://github.com/weizhouUMICH/SAIGE/tree/master/extdata
 # Running SAIGE-GENE for set-based association tests
 ![2 steps in SAIGE-GENE](https://github.com/weizhou0/ISGW_rare_SAIGE_hands_on/blob/main/img/SAIGE-GENE_outline.png)
 
